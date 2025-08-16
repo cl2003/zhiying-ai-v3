@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-page-title="textEdit.pageTitle">AI文字编辑 - 智影AI助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/js/toast.js"></script>
+    
+    <!-- i18n Configuration and Core Library -->
+    <script src="../i18n/config.js"></script>
+    <script src="../i18n/i18n.js"></script>
+    <script src="../i18n/components/language-switcher.js"></script>
+    <script src="../i18n/utils/formatter.js"></script>
+    
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); }
+        .gradient-text { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .upload-area { 
+            border: 3px dashed #E5E7EB; 
+            transition: all 0.3s ease;
+            min-height: 300px;
+        }
+        .upload-area:hover { 
+            border-color: #10B981; 
+            background-color: #F9FAFB;
+        }
+        .upload-area.dragging {
+            border-color: #10B981;
+            background-color: #ECFDF5;
+            border-style: solid;
+        }
+        .free-badge {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .text-highlight {
+            background-color: #FEF3C7;
+            padding: 2px 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .text-highlight:hover {
+            background-color: #FDE68A;
+        }
+        .text-highlight.selected {
+            background-color: #60A5FA;
+            color: white;
+        }
+        .edit-input {
+            border: 2px solid #60A5FA;
+            border-radius: 8px;
+            padding: 8px 12px;
+            width: 100%;
+            font-size: 16px;
+            outline: none;
+        }
+        .processing-dot {
+            animation: processingDot 1.5s ease-in-out infinite;
+        }
+        @keyframes processingDot {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        /* RTL Support */
+        body.rtl {
+            direction: rtl;
+        }
+        body.rtl .space-x-2 > * + * {
+            margin-right: 0.5rem;
+            margin-left: 0;
+        }
+        body.rtl .space-x-3 > * + * {
+            margin-right: 0.75rem;
+            margin-left: 0;
+        }
+        body.rtl .space-x-4 > * + * {
+            margin-right: 1rem;
+            margin-left: 0;
+        }
+        body.rtl .mr-1, body.rtl .mr-2 {
+            margin-right: 0;
+            margin-left: 0.25rem;
+        }
+        body.rtl .w-8 {
+            text-align: right;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Simplified Top Navigation -->
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <a href="home-i18n.html" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-edit text-emerald-600 text-xl"></i>
+                        <span class="text-lg font-semibold text-gray-900" data-i18n="textEdit.pageTitle">AI文字编辑</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <!-- Language Switcher -->
+                    <div id="language-switcher" data-language-switcher></div>
+                    
+                    <span class="free-badge text-white text-xs px-3 py-1 rounded-full" data-i18n="common.freeBadge">
+                        永久免费
+                    </span>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500" data-i18n="common.quotaRemaining">今日剩余</p>
+                        <p class="text-sm font-semibold text-gray-900">
+                            <span id="quotaCount">10</span>
+                            <span data-i18n="common.times">次</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Simple Description -->
+        <div class="bg-emerald-50 rounded-xl p-4 mb-8 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-wand-magic-sparkles text-emerald-600 text-lg"></i>
+                <span class="text-sm text-gray-700" data-i18n="textEdit.description">直接修改图片中的文字，AI智能匹配字体，效果自然</span>
+            </div>
+            <button class="text-emerald-600 text-sm hover:text-emerald-700">
+                <i class="fas fa-lightbulb mr-1"></i><span data-i18n="textEdit.tips">使用技巧</span>
+            </button>
+        </div>
+
+        <!-- Main Upload Area -->
+        <div class="bg-white rounded-2xl shadow-sm p-8" id="uploadSection">
+            <!-- Upload Area -->
+            <div class="upload-area rounded-xl p-12 text-center cursor-pointer relative" id="uploadArea">
+                <input type="file" class="hidden" id="fileInput" accept="image/*">
+                
+                <div id="uploadPrompt">
+                    <i class="fas fa-file-image text-6xl text-gray-300 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-gray-700 mb-2" data-i18n="textEdit.upload.dragText">拖拽图片到此处</h3>
+                    <p class="text-gray-500 mb-4" data-i18n="textEdit.upload.clickText">或点击选择图片</p>
+                    <p class="text-sm text-gray-400" data-i18n="textEdit.upload.supportText">支持含有文字的图片，如截图、海报、证件等</p>
+                </div>
+
+                <!-- Image Preview (shown after upload) -->
+                <div id="imagePreview" class="hidden">
+                    <img id="previewImg" class="max-h-64 mx-auto rounded-lg shadow-lg" alt="预览图片">
+                    <button class="mt-4 text-sm text-red-600 hover:text-red-700" onclick="removeImage()">
+                        <i class="fas fa-times mr-1"></i><span data-i18n="textEdit.upload.changeImage">更换图片</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Start Detection Button -->
+            <button id="detectBtn" class="mt-6 w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled onclick="startDetection()">
+                <i class="fas fa-search mr-2"></i><span data-i18n="textEdit.detectButton">识别文字</span>
+            </button>
+
+            <!-- Use Cases Examples -->
+            <div class="mt-8 grid grid-cols-3 gap-4">
+                <div class="text-center">
+                    <div class="bg-gray-100 rounded-lg p-4 mb-2">
+                        <i class="fas fa-mobile-alt text-3xl text-gray-600"></i>
+                    </div>
+                    <p class="text-sm text-gray-600" data-i18n="textEdit.useCases.chat">聊天截图</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-gray-100 rounded-lg p-4 mb-2">
+                        <i class="fas fa-image text-3xl text-gray-600"></i>
+                    </div>
+                    <p class="text-sm text-gray-600" data-i18n="textEdit.useCases.poster">海报文字</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-gray-100 rounded-lg p-4 mb-2">
+                        <i class="fas fa-id-card text-3xl text-gray-600"></i>
+                    </div>
+                    <p class="text-sm text-gray-600" data-i18n="textEdit.useCases.document">证件信息</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Text Detection Status -->
+        <div class="bg-white rounded-2xl shadow-sm p-8 hidden" id="detectingSection">
+            <div class="text-center">
+                <div class="flex justify-center mb-6">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 bg-emerald-600 rounded-full processing-dot"></div>
+                        <div class="w-3 h-3 bg-emerald-600 rounded-full processing-dot" style="animation-delay: 0.2s"></div>
+                        <div class="w-3 h-3 bg-emerald-600 rounded-full processing-dot" style="animation-delay: 0.4s"></div>
+                    </div>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2" data-i18n="textEdit.detecting.title">正在识别文字...</h3>
+                <p class="text-gray-600" data-i18n="textEdit.detecting.subtitle">AI正在分析图片中的文字内容</p>
+            </div>
+        </div>
+
+        <!-- Edit Interface -->
+        <div class="bg-white rounded-2xl shadow-sm p-8 hidden" id="editSection">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">
+                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                    <span data-i18n="textEdit.edit.detected">已识别</span> 
+                    <span id="textCount">5</span> 
+                    <span data-i18n="textEdit.edit.textItems">处文字</span>
+                </h3>
+                <button class="text-gray-500 hover:text-gray-700" onclick="resetEdit()">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+
+            <!-- Image Edit Area -->
+            <div class="mb-6">
+                <div class="bg-gray-50 rounded-xl p-4 mb-4">
+                    <p class="text-sm text-gray-600 mb-2">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        <span data-i18n="textEdit.edit.instruction">点击下方高亮文字进行编辑</span>
+                    </p>
+                </div>
+                
+                <!-- Image Display (with clickable text) -->
+                <div class="relative bg-gray-100 rounded-xl overflow-hidden">
+                    <img id="editImg" class="w-full" alt="编辑图片">
+                    <!-- Simulated clickable text overlay -->
+                    <div class="absolute inset-0" id="textOverlay">
+                        <!-- Dynamically generated text markers -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text List Edit Area -->
+            <div class="space-y-4 mb-6" id="textEditList">
+                <!-- Example edit item will be dynamically generated -->
+            </div>
+
+            <!-- Apply Changes Button -->
+            <button class="w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all" onclick="applyChanges()">
+                <i class="fas fa-magic mr-2"></i><span data-i18n="textEdit.edit.applyButton">应用修改</span>
+            </button>
+        </div>
+
+        <!-- Processing Status -->
+        <div class="bg-white rounded-2xl shadow-sm p-8 hidden" id="processingSection">
+            <div class="text-center">
+                <div class="relative inline-block mb-6">
+                    <img id="processingImg" class="max-h-64 rounded-lg opacity-50" alt="处理中">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-20 h-20 bg-emerald-600 bg-opacity-90 rounded-full flex items-center justify-center animate-spin">
+                            <i class="fas fa-sync-alt text-white text-3xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2" data-i18n="textEdit.processing.title">正在处理...</h3>
+                <p class="text-gray-600" data-i18n="textEdit.processing.subtitle">AI正在替换文字并优化效果</p>
+            </div>
+        </div>
+
+        <!-- Result Display -->
+        <div class="bg-white rounded-2xl shadow-sm p-8 hidden" id="resultSection">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold text-gray-900">
+                    <i class="fas fa-check-circle text-green-500 mr-2"></i><span data-i18n="textEdit.result.title">文字编辑完成！</span>
+                </h3>
+                <button class="text-gray-500 hover:text-gray-700" onclick="fullReset()">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+
+            <!-- Result Display -->
+            <div class="mb-6">
+                <div class="bg-gray-100 rounded-xl overflow-hidden">
+                    <img id="resultImg" class="w-full" alt="处理结果">
+                </div>
+            </div>
+
+            <!-- Download Button -->
+            <button class="w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                <i class="fas fa-download mr-2"></i><span data-i18n="textEdit.result.downloadButton">下载编辑后的图片</span>
+            </button>
+
+            <!-- Continue Editing -->
+            <div class="mt-4 text-center">
+                <button class="text-emerald-600 hover:text-emerald-700 font-medium" onclick="continueEdit()">
+                    <span data-i18n="textEdit.result.continueEdit">继续编辑</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Upgrade Prompt -->
+        <div class="mt-8 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl p-6 hidden" id="upgradePrompt">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-1" data-i18n="textEdit.upgrade.title">需要更强大的编辑功能？</h4>
+                    <p class="text-sm text-gray-600" data-i18n="textEdit.upgrade.features">专业版支持批量替换 · 高级字体效果 · PSD导出</p>
+                </div>
+                <button class="bg-emerald-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700">
+                    <span data-i18n="textEdit.upgrade.button">了解专业版</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Description -->
+        <div class="mt-12 text-center text-sm text-gray-500">
+            <p data-i18n="textEdit.footer.features">精准识别文字 · 智能匹配字体 · 效果自然真实</p>
+            <p class="mt-2">
+                <a href="features.html#text-edit" class="text-emerald-600 hover:text-emerald-700" data-i18n="textEdit.footer.learnMore">了解更多功能</a>
+                <span class="mx-2">·</span>
+                <a href="#" class="text-emerald-600 hover:text-emerald-700" data-i18n="textEdit.footer.tutorial">视频教程</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const detectBtn = document.getElementById('detectBtn');
+        let quotaCount = 10;
+        let uploadedImage = null;
+
+        // Initialize i18n
+        if (window.i18n) {
+            window.i18n.onLanguageChange((lang) => {
+                updateTextLabels();
+            });
+        }
+
+        function updateTextLabels() {
+            // Update dynamic text based on language
+            const originalTextLabel = window.i18n ? window.i18n.t('textEdit.edit.originalText') : '原文字：';
+            const newTextPlaceholder = window.i18n ? window.i18n.t('textEdit.edit.newTextPlaceholder') : '输入新文字';
+            
+            // Update all edit items if they exist
+            const editItems = document.querySelectorAll('#textEditList .edit-input');
+            editItems.forEach(input => {
+                input.placeholder = newTextPlaceholder;
+            });
+        }
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragging');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragging');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragging');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            // Check file type
+            if (!file.type.startsWith('image/')) {
+                showError(window.i18n ? window.i18n.t('errors.unsupportedFormat') : '请上传图片文件');
+                return;
+            }
+
+            // Check file size
+            if (file.size > 10 * 1024 * 1024) {
+                showError(window.i18n ? window.i18n.t('errors.fileTooBig') : '图片大小不能超过10MB，升级专业版支持更大文件');
+                return;
+            }
+
+            // Preview image
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadedImage = e.target.result;
+                document.getElementById('uploadPrompt').classList.add('hidden');
+                document.getElementById('imagePreview').classList.remove('hidden');
+                document.getElementById('previewImg').src = uploadedImage;
+                detectBtn.disabled = false;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage() {
+            document.getElementById('uploadPrompt').classList.remove('hidden');
+            document.getElementById('imagePreview').classList.add('hidden');
+            detectBtn.disabled = true;
+            fileInput.value = '';
+            uploadedImage = null;
+        }
+
+        function startDetection() {
+            if (quotaCount <= 0) {
+                document.getElementById('upgradePrompt').classList.remove('hidden');
+                return;
+            }
+
+            // Switch to detecting state
+            document.getElementById('uploadSection').classList.add('hidden');
+            document.getElementById('detectingSection').classList.remove('hidden');
+
+            // Simulate detection process
+            setTimeout(() => {
+                showEditInterface();
+            }, 2000);
+        }
+
+        function showEditInterface() {
+            // Switch to edit interface
+            document.getElementById('detectingSection').classList.add('hidden');
+            document.getElementById('editSection').classList.remove('hidden');
+            document.getElementById('editImg').src = uploadedImage;
+
+            // Generate editable text list
+            generateTextEditList();
+        }
+
+        function generateTextEditList() {
+            const textEditList = document.getElementById('textEditList');
+            textEditList.innerHTML = '';
+            
+            // Get localized labels
+            const originalTextLabel = window.i18n ? window.i18n.t('textEdit.edit.originalText') : '原文字：';
+            const newTextPlaceholder = window.i18n ? window.i18n.t('textEdit.edit.newTextPlaceholder') : '输入新文字';
+            
+            // Simulated text data
+            const texts = window.i18n ? [
+                window.i18n.t('textEdit.edit.sampleText1'),
+                window.i18n.t('textEdit.edit.sampleText2'),
+                window.i18n.t('textEdit.edit.sampleText3'),
+                window.i18n.t('textEdit.edit.sampleText4'),
+                window.i18n.t('textEdit.edit.sampleText5')
+            ] : [
+                '这是示例文字',
+                '可以直接编辑',
+                'AI智能匹配字体',
+                '效果自然真实',
+                '点击即可修改'
+            ];
+
+            texts.forEach((text, index) => {
+                const editItem = document.createElement('div');
+                editItem.className = 'flex items-center space-x-4 p-4 bg-gray-50 rounded-lg';
+                editItem.innerHTML = `
+                    <span class="text-sm text-gray-500 w-8">${index + 1}.</span>
+                    <div class="flex-1">
+                        <p class="text-sm text-gray-600 mb-1">${originalTextLabel}</p>
+                        <p class="font-medium mb-2">${text}</p>
+                        <input type="text" class="edit-input" placeholder="${newTextPlaceholder}" value="${text}">
+                    </div>
+                    <button class="text-emerald-600 hover:text-emerald-700">
+                        <i class="fas fa-check"></i>
+                    </button>
+                `;
+                textEditList.appendChild(editItem);
+            });
+        }
+
+        function applyChanges() {
+            // Switch to processing state
+            document.getElementById('editSection').classList.add('hidden');
+            document.getElementById('processingSection').classList.remove('hidden');
+            document.getElementById('processingImg').src = uploadedImage;
+
+            // Simulate processing
+            setTimeout(() => {
+                showResult();
+            }, 3000);
+        }
+
+        function showResult() {
+            // Update remaining quota
+            quotaCount--;
+            document.getElementById('quotaCount').textContent = quotaCount;
+
+            // Switch to result state
+            document.getElementById('processingSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('resultImg').src = uploadedImage;
+
+            // Show upgrade prompt if quota is low
+            if (quotaCount <= 2) {
+                setTimeout(() => {
+                    document.getElementById('upgradePrompt').classList.remove('hidden');
+                }, 2000);
+            }
+        }
+
+        function resetEdit() {
+            // Return to upload interface
+            document.getElementById('editSection').classList.add('hidden');
+            document.getElementById('uploadSection').classList.remove('hidden');
+        }
+
+        function continueEdit() {
+            // Return to edit interface
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('editSection').classList.remove('hidden');
+        }
+
+        function fullReset() {
+            // Complete reset
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('uploadSection').classList.remove('hidden');
+            removeImage();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智影AI助手 - AI智能翻译</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); }
+        .gradient-text { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-effect { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        .upload-area { 
+            border: 2px dashed #E5E7EB; 
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover { 
+            border-color: #6366F1; 
+            background-color: #F3F4F6;
+        }
+        .upload-area.dragging {
+            border-color: #6366F1;
+            background-color: #EEF2FF;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes progress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+        .progress-animation { animation: progress 2s ease-out; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="home.html" class="flex items-center">
+                        <i class="fas fa-magic gradient-text text-2xl mr-2"></i>
+                        <span class="text-xl font-bold gradient-text">智影AI助手</span>
+                    </a>
+                    <div class="hidden md:flex items-center ml-10 space-x-1">
+                        <a href="translate.html" class="bg-indigo-50 text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium">
+                            <i class="fas fa-language mr-2"></i>AI翻译
+                        </a>
+                        <a href="watermark.html" class="text-gray-600 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium">
+                            <i class="fas fa-eraser mr-2"></i>去水印
+                        </a>
+                        <a href="text-edit.html" class="text-gray-600 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium">
+                            <i class="fas fa-edit mr-2"></i>文字编辑
+                        </a>
+                        <a href="ai-edit.html" class="text-gray-600 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium">
+                            <i class="fas fa-wand-magic-sparkles mr-2"></i>AI P图
+                        </a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-indigo-600">
+                        <i class="fas fa-bell text-xl"></i>
+                    </button>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop" 
+                             alt="用户头像" class="w-10 h-10 rounded-full cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 页面标题 -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">AI智能翻译</h1>
+                <p class="text-gray-600">支持150+语言，完美保持原始格式，专为证件和文档优化</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 左侧：上传和设置区域 -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- 文件上传区域 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">上传文件</h3>
+                        <div class="upload-area rounded-xl p-8 text-center cursor-pointer" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt text-5xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-700 font-medium mb-2">拖拽文件到此处或点击上传</p>
+                            <p class="text-sm text-gray-500">支持 PDF、JPG、PNG、DOC、DOCX 格式，最大 10MB</p>
+                            <input type="file" class="hidden" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                        </div>
+                        
+                        <!-- 已上传文件列表 -->
+                        <div id="fileList" class="mt-4 space-y-2 hidden">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">驾照证件.pdf</p>
+                                        <p class="text-xs text-gray-500">2.3 MB</p>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400 hover:text-red-500">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 翻译设置 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">翻译设置</h3>
+                        
+                        <!-- 语言选择 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">源语言</label>
+                                <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                    <option value="auto">自动检测</option>
+                                    <option value="zh">中文</option>
+                                    <option value="en">英语</option>
+                                    <option value="ja">日语</option>
+                                    <option value="ko">韩语</option>
+                                    <option value="fr">法语</option>
+                                    <option value="de">德语</option>
+                                    <option value="es">西班牙语</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">目标语言</label>
+                                <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                    <option value="en">英语</option>
+                                    <option value="zh">中文</option>
+                                    <option value="ja">日语</option>
+                                    <option value="ko">韩语</option>
+                                    <option value="fr">法语</option>
+                                    <option value="de">德语</option>
+                                    <option value="es">西班牙语</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 文档类型 -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">文档类型</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <button class="doc-type-btn px-4 py-3 rounded-lg border-2 border-indigo-500 bg-indigo-50 text-indigo-600 font-medium text-sm hover-scale">
+                                    <i class="fas fa-id-card mr-1"></i>驾照
+                                </button>
+                                <button class="doc-type-btn px-4 py-3 rounded-lg border border-gray-300 text-gray-700 font-medium text-sm hover:border-indigo-500 hover:text-indigo-600 transition-all">
+                                    <i class="fas fa-passport mr-1"></i>护照
+                                </button>
+                                <button class="doc-type-btn px-4 py-3 rounded-lg border border-gray-300 text-gray-700 font-medium text-sm hover:border-indigo-500 hover:text-indigo-600 transition-all">
+                                    <i class="fas fa-graduation-cap mr-1"></i>成绩单
+                                </button>
+                                <button class="doc-type-btn px-4 py-3 rounded-lg border border-gray-300 text-gray-700 font-medium text-sm hover:border-indigo-500 hover:text-indigo-600 transition-all">
+                                    <i class="fas fa-file-alt mr-1"></i>其他
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 高级选项 -->
+                        <div class="space-y-3">
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500">
+                                <span class="ml-2 text-gray-700">保持原文档格式</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500">
+                                <span class="ml-2 text-gray-700">使用官方翻译模板</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500">
+                                <span class="ml-2 text-gray-700">添加翻译认证印章</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 开始翻译按钮 -->
+                    <button id="startTranslate" class="w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover-scale shadow-xl">
+                        <i class="fas fa-language mr-2"></i>开始翻译
+                    </button>
+                </div>
+
+                <!-- 右侧：使用说明和历史记录 -->
+                <div class="space-y-6">
+                    <!-- 使用说明 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-info-circle text-indigo-600 mr-2"></i>使用说明
+                        </h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-0.5"></i>
+                                <span>支持批量上传，一次最多处理10个文件</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-0.5"></i>
+                                <span>AI智能识别文档类型，自动优化翻译结果</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-0.5"></i>
+                                <span>官方翻译模板符合各国签证要求</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-0.5"></i>
+                                <span>翻译结果支持在线预览和编辑</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 常用模板 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-bookmark text-indigo-600 mr-2"></i>常用模板
+                        </h3>
+                        <div class="space-y-3">
+                            <button class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors group">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium text-gray-900">美国签证翻译模板</p>
+                                        <p class="text-xs text-gray-500">适用于B1/B2签证申请</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400 group-hover:text-indigo-600"></i>
+                                </div>
+                            </button>
+                            <button class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors group">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium text-gray-900">英国留学翻译模板</p>
+                                        <p class="text-xs text-gray-500">成绩单、推荐信标准格式</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400 group-hover:text-indigo-600"></i>
+                                </div>
+                            </button>
+                            <button class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors group">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium text-gray-900">日本工作签证模板</p>
+                                        <p class="text-xs text-gray-500">在职证明、收入证明</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400 group-hover:text-indigo-600"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 历史记录 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-history text-indigo-600 mr-2"></i>最近翻译
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div class="flex items-center justify-between mb-1">
+                                    <p class="font-medium text-gray-900 text-sm">驾照翻译_中译英.pdf</p>
+                                    <span class="text-xs text-gray-500">2小时前</span>
+                                </div>
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <i class="fas fa-check-circle text-green-500 mr-1"></i>
+                                    <span>翻译完成</span>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div class="flex items-center justify-between mb-1">
+                                    <p class="font-medium text-gray-900 text-sm">成绩单翻译.pdf</p>
+                                    <span class="text-xs text-gray-500">昨天</span>
+                                </div>
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <i class="fas fa-check-circle text-green-500 mr-1"></i>
+                                    <span>翻译完成</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 处理进度模态框 -->
+    <div id="progressModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 slide-in">
+            <div class="text-center">
+                <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-language text-white text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">正在翻译中...</h3>
+                <p class="text-gray-600 mb-6">AI正在智能识别并翻译您的文档</p>
+                
+                <!-- 进度条 -->
+                <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                    <div class="gradient-bg h-3 rounded-full progress-animation"></div>
+                </div>
+                
+                <p class="text-sm text-gray-500">预计剩余时间：30秒</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果预览模态框 -->
+    <div id="resultModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="h-full flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-6xl w-full max-h-[90vh] overflow-hidden slide-in">
+                <div class="flex items-center justify-between p-6 border-b">
+                    <h3 class="text-xl font-bold text-gray-900">翻译结果预览</h3>
+                    <button onclick="closeResultModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 h-[calc(90vh-200px)]">
+                    <!-- 原文 -->
+                    <div class="p-6 border-r">
+                        <h4 class="font-semibold text-gray-700 mb-4">原文（中文）</h4>
+                        <div class="bg-gray-50 rounded-lg p-4 h-full overflow-auto">
+                            <img src="https://images.unsplash.com/photo-1568736772245-26914aae0b09?w=600&h=800&fit=crop" 
+                                 alt="原文档" class="w-full rounded">
+                        </div>
+                    </div>
+                    
+                    <!-- 译文 -->
+                    <div class="p-6">
+                        <h4 class="font-semibold text-gray-700 mb-4">译文（英文）</h4>
+                        <div class="bg-gray-50 rounded-lg p-4 h-full overflow-auto">
+                            <div class="prose max-w-none">
+                                <h2 class="text-xl font-bold mb-4">Driver's License Translation</h2>
+                                <div class="space-y-2">
+                                    <p><strong>Name:</strong> Zhang San</p>
+                                    <p><strong>License Number:</strong> 110101199001011234</p>
+                                    <p><strong>Date of Birth:</strong> January 1, 1990</p>
+                                    <p><strong>Address:</strong> No. 123, Example Street, Beijing, China</p>
+                                    <p><strong>Issue Date:</strong> January 1, 2020</p>
+                                    <p><strong>Expiry Date:</strong> January 1, 2030</p>
+                                    <p><strong>Vehicle Class:</strong> C1</p>
+                                </div>
+                                <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                                    <p class="text-sm text-blue-700">
+                                        <i class="fas fa-certificate mr-2"></i>
+                                        This is a certified translation of the original document.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6 border-t flex justify-between items-center">
+                    <div class="flex space-x-3">
+                        <button class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-edit mr-2"></i>编辑译文
+                        </button>
+                        <button class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-sync-alt mr-2"></i>重新翻译
+                        </button>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="px-6 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                            <i class="fas fa-share-alt mr-2"></i>分享
+                        </button>
+                        <button onclick="window.location.href='result.html'" class="gradient-bg text-white px-6 py-2 rounded-lg hover-scale">
+                            <i class="fas fa-download mr-2"></i>下载翻译件
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 文件上传交互
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const startTranslate = document.getElementById('startTranslate');
+        const progressModal = document.getElementById('progressModal');
+        const resultModal = document.getElementById('resultModal');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragging');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragging');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragging');
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                fileList.classList.remove('hidden');
+                // 这里可以添加文件处理逻辑
+            }
+        }
+
+        // 文档类型选择
+        document.querySelectorAll('.doc-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.doc-type-btn').forEach(b => {
+                    b.classList.remove('border-indigo-500', 'bg-indigo-50', 'text-indigo-600', 'border-2');
+                    b.classList.add('border-gray-300', 'text-gray-700');
+                });
+                btn.classList.remove('border-gray-300', 'text-gray-700');
+                btn.classList.add('border-indigo-500', 'bg-indigo-50', 'text-indigo-600', 'border-2');
+            });
+        });
+
+        // 开始翻译
+        startTranslate.addEventListener('click', () => {
+            progressModal.classList.remove('hidden');
+            
+            // 模拟翻译过程
+            setTimeout(() => {
+                progressModal.classList.add('hidden');
+                resultModal.classList.remove('hidden');
+            }, 2000);
+        });
+
+        // 关闭结果模态框
+        function closeResultModal() {
+            resultModal.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

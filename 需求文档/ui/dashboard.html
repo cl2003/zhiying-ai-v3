@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智影AI助手 - 控制台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); }
+        .gradient-text { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        .glass-effect { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .slide-in { animation: slideIn 0.5s ease-out; }
+        .feature-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .drop-zone {
+            transition: all 0.3s ease;
+        }
+        .drop-zone.dragover {
+            border-color: #6366F1;
+            background-color: #EEF2FF;
+            transform: scale(1.02);
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+        @media (min-width: 1024px) {
+            .sidebar.collapsed {
+                transform: translateX(0);
+                width: 5rem;
+            }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        .pulse { animation: pulse 2s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 顶部导航 -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                    <a href="home.html" class="flex items-center ml-4 lg:ml-0">
+                        <i class="fas fa-magic gradient-text text-2xl mr-2"></i>
+                        <span class="text-xl font-bold gradient-text">智影AI助手</span>
+                    </a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- 搜索框 -->
+                    <div class="hidden md:block relative">
+                        <input type="search" placeholder="搜索文件..." 
+                               class="w-64 px-4 py-2 pl-10 bg-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <i class="fas fa-search absolute left-3 top-2.5 text-gray-400"></i>
+                    </div>
+                    
+                    <!-- 通知 -->
+                    <button class="relative p-2 text-gray-600 hover:text-indigo-600">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    
+                    <!-- 用户菜单 -->
+                    <div class="relative">
+                        <button class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop" 
+                                 alt="用户头像" class="w-8 h-8 rounded-full">
+                            <span class="hidden md:block text-sm font-medium text-gray-700">张三</span>
+                            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex pt-16">
+        <!-- 侧边栏 -->
+        <aside id="sidebar" class="sidebar fixed left-0 top-16 bottom-0 w-64 bg-white border-r border-gray-200 z-40 lg:static lg:z-auto overflow-y-auto">
+            <div class="p-4">
+                <!-- 快速操作 -->
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">快速操作</h3>
+                    <button onclick="showUploadModal()" class="w-full gradient-bg text-white py-3 rounded-lg font-medium hover-scale shadow-lg mb-3">
+                        <i class="fas fa-cloud-upload-alt mr-2"></i>上传文件
+                    </button>
+                    <button class="w-full bg-gray-100 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+                        <i class="fas fa-folder-plus mr-2"></i>新建项目
+                    </button>
+                </div>
+
+                <!-- 功能导航 -->
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">功能</h3>
+                    <nav class="space-y-1">
+                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 group">
+                            <i class="fas fa-tachometer-alt text-gray-400 group-hover:text-indigo-600 w-5"></i>
+                            <span class="ml-3">控制台</span>
+                        </a>
+                        <a href="translate.html" class="flex items-center px-3 py-2 text-gray-600 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 group">
+                            <i class="fas fa-language text-gray-400 group-hover:text-indigo-600 w-5"></i>
+                            <span class="ml-3">AI翻译</span>
+                        </a>
+                        <a href="watermark.html" class="flex items-center px-3 py-2 text-gray-600 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 group">
+                            <i class="fas fa-eraser text-gray-400 group-hover:text-indigo-600 w-5"></i>
+                            <span class="ml-3">去水印</span>
+                        </a>
+                        <a href="text-edit.html" class="flex items-center px-3 py-2 text-gray-600 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 group">
+                            <i class="fas fa-edit text-gray-400 group-hover:text-indigo-600 w-5"></i>
+                            <span class="ml-3">文字编辑</span>
+                        </a>
+                        <a href="ai-edit.html" class="flex items-center px-3 py-2 text-gray-600 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 group">
+                            <i class="fas fa-wand-magic-sparkles text-gray-400 group-hover:text-indigo-600 w-5"></i>
+                            <span class="ml-3">AI P图</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- 最近项目 -->
+                <div>
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">最近项目</h3>
+                    <div class="space-y-2">
+                        <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-600 rounded-lg hover:bg-gray-50">
+                            <i class="fas fa-folder text-indigo-500 mr-3"></i>
+                            <span class="truncate">产品宣传图</span>
+                        </a>
+                        <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-600 rounded-lg hover:bg-gray-50">
+                            <i class="fas fa-folder text-purple-500 mr-3"></i>
+                            <span class="truncate">证件翻译</span>
+                        </a>
+                        <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-600 rounded-lg hover:bg-gray-50">
+                            <i class="fas fa-folder text-emerald-500 mr-3"></i>
+                            <span class="truncate">社交媒体素材</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 存储空间 -->
+            <div class="p-4 border-t">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-gray-600">存储空间</span>
+                    <span class="text-xs text-gray-500">12.5GB / 20GB</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-2 rounded-full" style="width: 62.5%"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="p-6 lg:p-8">
+                <!-- 欢迎区域 -->
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">欢迎回来，张三！</h1>
+                    <p class="text-gray-600">今天想用AI处理什么？</p>
+                </div>
+
+                <!-- 快速上传区域 -->
+                <div id="dropZone" class="drop-zone mb-8 p-8 bg-white rounded-2xl shadow-lg border-2 border-dashed border-gray-300 text-center">
+                    <div class="mb-4">
+                        <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-cloud-upload-alt text-indigo-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">拖拽文件到这里</h3>
+                        <p class="text-gray-600 mb-4">或点击选择文件，支持批量上传</p>
+                        <input type="file" id="fileInput" multiple class="hidden">
+                        <button onclick="document.getElementById('fileInput').click()" class="gradient-bg text-white px-6 py-3 rounded-lg font-medium hover-scale">
+                            <i class="fas fa-folder-open mr-2"></i>选择文件
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500">支持 JPG、PNG、PDF 等格式，单个文件最大 10MB</p>
+                </div>
+
+                <!-- 统计卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- 使用次数 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-chart-line text-blue-600 text-xl"></i>
+                            </div>
+                            <span class="text-xs text-gray-500">本月</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">290 / 500</h3>
+                        <p class="text-sm text-gray-600 mt-1">使用次数</p>
+                        <div class="mt-3 w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 58%"></div>
+                        </div>
+                    </div>
+
+                    <!-- 处理成功率 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                            </div>
+                            <span class="text-xs text-green-600">+2.3%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">98.5%</h3>
+                        <p class="text-sm text-gray-600 mt-1">成功率</p>
+                        <div class="mt-3 flex items-center">
+                            <svg class="w-16 h-16">
+                                <circle cx="32" cy="32" r="28" stroke="#E5E7EB" stroke-width="4" fill="none"></circle>
+                                <circle cx="32" cy="32" r="28" stroke="#10B981" stroke-width="4" fill="none"
+                                        stroke-dasharray="176" stroke-dashoffset="4.4" class="progress-ring"></circle>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- 节省时间 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-clock text-purple-600 text-xl"></i>
+                            </div>
+                            <span class="text-xs text-purple-600">本月</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">42.5h</h3>
+                        <p class="text-sm text-gray-600 mt-1">节省时间</p>
+                        <div class="mt-3 text-xs text-gray-500">
+                            相当于5个工作日
+                        </div>
+                    </div>
+
+                    <!-- 会员状态 -->
+                    <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl shadow-lg p-6 text-white">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-crown text-yellow-300 text-xl"></i>
+                            </div>
+                            <span class="text-xs bg-white/20 px-2 py-1 rounded">专业版</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">剩余28天</h3>
+                        <p class="text-sm opacity-90 mt-1">会员有效期</p>
+                        <button class="mt-3 text-sm hover:underline">续费享8折 →</button>
+                    </div>
+                </div>
+
+                <!-- 功能入口 -->
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6">开始使用</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- AI翻译 -->
+                        <div onclick="window.location.href='translate.html'" class="feature-card bg-white rounded-2xl shadow-lg p-6 cursor-pointer">
+                            <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-language text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">AI智能翻译</h3>
+                            <p class="text-sm text-gray-600 mb-4">支持150+语言，保持原格式</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">今日已用 12次</span>
+                                <i class="fas fa-arrow-right text-blue-600"></i>
+                            </div>
+                        </div>
+
+                        <!-- 去水印 -->
+                        <div onclick="window.location.href='watermark.html'" class="feature-card bg-white rounded-2xl shadow-lg p-6 cursor-pointer">
+                            <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-eraser text-purple-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">智能去水印</h3>
+                            <p class="text-sm text-gray-600 mb-4">AI识别并自然修复</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">今日已用 8次</span>
+                                <i class="fas fa-arrow-right text-purple-600"></i>
+                            </div>
+                        </div>
+
+                        <!-- 文字编辑 -->
+                        <div onclick="window.location.href='text-edit.html'" class="feature-card bg-white rounded-2xl shadow-lg p-6 cursor-pointer">
+                            <div class="w-16 h-16 bg-emerald-100 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-edit text-emerald-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">文字编辑</h3>
+                            <p class="text-sm text-gray-600 mb-4">直接编辑图片中的文字</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">今日已用 5次</span>
+                                <i class="fas fa-arrow-right text-emerald-600"></i>
+                            </div>
+                        </div>
+
+                        <!-- AI P图 -->
+                        <div onclick="window.location.href='ai-edit.html'" class="feature-card bg-white rounded-2xl shadow-lg p-6 cursor-pointer">
+                            <div class="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-wand-magic-sparkles text-orange-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">AI图像处理</h3>
+                            <p class="text-sm text-gray-600 mb-4">美化、抠图、滤镜等</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">今日已用 15次</span>
+                                <i class="fas fa-arrow-right text-orange-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 最近文件 -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">最近处理</h2>
+                        <div class="flex items-center space-x-4">
+                            <select class="px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500">
+                                <option>全部类型</option>
+                                <option>AI翻译</option>
+                                <option>去水印</option>
+                                <option>文字编辑</option>
+                                <option>AI P图</option>
+                            </select>
+                            <button class="text-indigo-600 hover:text-indigo-700 font-medium text-sm">
+                                查看全部 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 文件列表 -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">
+                                    <th class="pb-3">文件名</th>
+                                    <th class="pb-3">类型</th>
+                                    <th class="pb-3">处理时间</th>
+                                    <th class="pb-3">状态</th>
+                                    <th class="pb-3 text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4">
+                                        <div class="flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=40&h=40&fit=crop" 
+                                                 alt="缩略图" class="w-10 h-10 rounded object-cover mr-3">
+                                            <div>
+                                                <p class="font-medium text-gray-900">product-banner-cn.jpg</p>
+                                                <p class="text-xs text-gray-500">2.3MB</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                            <i class="fas fa-language mr-1"></i>AI翻译
+                                        </span>
+                                    </td>
+                                    <td class="py-4 text-sm text-gray-600">10分钟前</td>
+                                    <td class="py-4">
+                                        <span class="inline-flex items-center text-sm text-green-600">
+                                            <i class="fas fa-check-circle mr-1"></i>已完成
+                                        </span>
+                                    </td>
+                                    <td class="py-4 text-right">
+                                        <button onclick="window.location.href='result.html'" class="text-indigo-600 hover:text-indigo-700 mr-3">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="text-gray-400 hover:text-gray-600 mr-3">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="text-gray-400 hover:text-red-600">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4">
+                                        <div class="flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=40&h=40&fit=crop" 
+                                                 alt="缩略图" class="w-10 h-10 rounded object-cover mr-3">
+                                            <div>
+                                                <p class="font-medium text-gray-900">social-media-post.png</p>
+                                                <p class="text-xs text-gray-500">1.8MB</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                            <i class="fas fa-eraser mr-1"></i>去水印
+                                        </span>
+                                    </td>
+                                    <td class="py-4 text-sm text-gray-600">1小时前</td>
+                                    <td class="py-4">
+                                        <span class="inline-flex items-center text-sm text-green-600">
+                                            <i class="fas fa-check-circle mr-1"></i>已完成
+                                        </span>
+                                    </td>
+                                    <td class="py-4 text-right">
+                                        <button onclick="window.location.href='result.html'" class="text-indigo-600 hover:text-indigo-700 mr-3">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="text-gray-400 hover:text-gray-600 mr-3">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="text-gray-400 hover:text-red-600">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4">
+                                        <div class="flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=40&h=40&fit=crop" 
+                                                 alt="缩略图" class="w-10 h-10 rounded object-cover mr-3">
+                                            <div>
+                                                <p class="font-medium text-gray-900">website-screenshot.png</p>
+                                                <p class="text-xs text-gray-500">3.2MB</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                                            <i class="fas fa-edit mr-1"></i>文字编辑
+                                        </span>
+                                    </td>
+                                    <td class="py-4 text-sm text-gray-600">2小时前</td>
+                                    <td class="py-4">
+                                        <span class="inline-flex items-center text-sm text-yellow-600">
+                                            <i class="fas fa-spinner fa-spin mr-1"></i>处理中
+                                        </span>
+                                    </td>
+                                    <td class="py-4 text-right">
+                                        <button class="text-gray-300 mr-3" disabled>
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="text-gray-300 mr-3" disabled>
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="text-gray-400 hover:text-red-600">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 使用技巧 -->
+                <div class="mt-8 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fas fa-lightbulb text-yellow-500 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-2">今日技巧</h3>
+                            <p class="text-gray-600">您知道吗？使用批量处理功能可以一次处理多个文件，大大提高工作效率。专业版用户可同时处理10个文件。</p>
+                            <button class="mt-3 text-indigo-600 hover:text-indigo-700 font-medium text-sm">
+                                了解更多 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 上传模态框 -->
+    <div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="h-full flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+                <div class="p-6 border-b">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-bold text-gray-900">选择处理类型</h3>
+                        <button onclick="closeUploadModal()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="mb-6">
+                        <p class="text-gray-600 mb-4">您上传了 <span class="font-medium text-gray-900">3个文件</span>，请选择要进行的处理：</p>
+                        
+                        <!-- 文件预览 -->
+                        <div class="flex space-x-3 mb-6 overflow-x-auto">
+                            <div class="flex-shrink-0 w-20 h-20 bg-gray-100 rounded-lg overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=80&h=80&fit=crop" 
+                                     alt="文件1" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-shrink-0 w-20 h-20 bg-gray-100 rounded-lg overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=80&h=80&fit=crop" 
+                                     alt="文件2" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-shrink-0 w-20 h-20 bg-gray-100 rounded-lg overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=80&h=80&fit=crop" 
+                                     alt="文件3" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 功能选择 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="selectFunction('translate')" class="p-6 bg-gray-50 rounded-xl hover:bg-blue-50 hover:border-blue-200 border-2 border-transparent transition-all text-left">
+                            <i class="fas fa-language text-blue-600 text-2xl mb-3"></i>
+                            <h4 class="font-semibold text-gray-900 mb-1">AI智能翻译</h4>
+                            <p class="text-sm text-gray-600">翻译图片中的文字</p>
+                        </button>
+                        
+                        <button onclick="selectFunction('watermark')" class="p-6 bg-gray-50 rounded-xl hover:bg-purple-50 hover:border-purple-200 border-2 border-transparent transition-all text-left">
+                            <i class="fas fa-eraser text-purple-600 text-2xl mb-3"></i>
+                            <h4 class="font-semibold text-gray-900 mb-1">智能去水印</h4>
+                            <p class="text-sm text-gray-600">去除图片水印</p>
+                        </button>
+                        
+                        <button onclick="selectFunction('text-edit')" class="p-6 bg-gray-50 rounded-xl hover:bg-emerald-50 hover:border-emerald-200 border-2 border-transparent transition-all text-left">
+                            <i class="fas fa-edit text-emerald-600 text-2xl mb-3"></i>
+                            <h4 class="font-semibold text-gray-900 mb-1">文字编辑</h4>
+                            <p class="text-sm text-gray-600">编辑图片文字</p>
+                        </button>
+                        
+                        <button onclick="selectFunction('ai-edit')" class="p-6 bg-gray-50 rounded-xl hover:bg-orange-50 hover:border-orange-200 border-2 border-transparent transition-all text-left">
+                            <i class="fas fa-wand-magic-sparkles text-orange-600 text-2xl mb-3"></i>
+                            <h4 class="font-semibold text-gray-900 mb-1">AI图像处理</h4>
+                            <p class="text-sm text-gray-600">美化、抠图等</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 浮动操作按钮（移动端） -->
+    <div class="fixed bottom-6 right-6 lg:hidden">
+        <button onclick="showUploadModal()" class="w-14 h-14 gradient-bg rounded-full shadow-lg flex items-center justify-center text-white hover-scale">
+            <i class="fas fa-plus text-xl"></i>
+        </button>
+    </div>
+
+    <script>
+        // 侧边栏切换
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+
+        // 拖拽上传
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                showUploadModal();
+            }
+        });
+
+        // 点击上传区域
+        dropZone.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                fileInput.click();
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                showUploadModal();
+            }
+        });
+
+        // 上传模态框
+        function showUploadModal() {
+            document.getElementById('uploadModal').classList.remove('hidden');
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.add('hidden');
+        }
+
+        function selectFunction(type) {
+            // 根据选择的功能跳转到对应页面
+            const functionMap = {
+                'translate': 'translate.html',
+                'watermark': 'watermark.html',
+                'text-edit': 'text-edit.html',
+                'ai-edit': 'ai-edit.html'
+            };
+            
+            window.location.href = functionMap[type];
+        }
+
+        // 快捷键支持
+        document.addEventListener('keydown', (e) => {
+            // Cmd/Ctrl + U 上传文件
+            if ((e.metaKey || e.ctrlKey) && e.key === 'u') {
+                e.preventDefault();
+                showUploadModal();
+            }
+            
+            // Cmd/Ctrl + K 聚焦搜索
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[type="search"]').focus();
+            }
+        });
+    </script>
+</body>
+</html>

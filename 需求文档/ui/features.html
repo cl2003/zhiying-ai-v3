@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能特性 - 智影AI助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); }
+        .gradient-text { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .feature-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+        }
+        .free-badge {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .comparison-table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        .comparison-table td {
+            border-bottom: 1px solid #F3F4F6;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+            color: white;
+        }
+        .scroll-animation {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .scroll-animation.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .before-after-slider {
+            position: relative;
+            overflow: hidden;
+            cursor: grab;
+        }
+        .before-after-slider:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="home.html" class="flex items-center space-x-2">
+                        <i class="fas fa-magic gradient-text text-2xl"></i>
+                        <span class="text-xl font-bold gradient-text">智影AI助手</span>
+                    </a>
+                    <div class="hidden md:flex items-center">
+                        <span class="free-badge text-white text-sm font-medium px-3 py-1 rounded-full">
+                            永久免费 · 无需登录
+                        </span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="home.html" class="text-gray-600 hover:text-indigo-600 text-sm font-medium">首页</a>
+                    <a href="#" class="text-indigo-600 text-sm font-medium">功能特性</a>
+                    <a href="pricing.html" class="text-gray-600 hover:text-indigo-600 text-sm font-medium">升级专业版</a>
+                    <a href="login.html" class="text-gray-500 hover:text-indigo-600 text-sm">
+                        <i class="fas fa-user-circle text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主体内容 -->
+    <main class="pt-16">
+        <!-- 页面标题 -->
+        <section class="py-16 px-4 bg-gradient-to-br from-indigo-50 to-purple-50">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    强大的AI功能，简单的使用体验
+                </h1>
+                <p class="text-xl text-gray-600 mb-8">
+                    四大核心功能，覆盖您的所有图像处理需求
+                </p>
+                <div class="flex items-center justify-center space-x-4 text-sm">
+                    <span class="flex items-center">
+                        <i class="fas fa-zap text-yellow-500 mr-1"></i>
+                        平均处理时间 10秒
+                    </span>
+                    <span class="flex items-center">
+                        <i class="fas fa-shield-alt text-green-500 mr-1"></i>
+                        数据安全加密
+                    </span>
+                    <span class="flex items-center">
+                        <i class="fas fa-globe text-blue-500 mr-1"></i>
+                        支持150+语言
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI智能翻译详细介绍 -->
+        <section class="py-20 px-4 scroll-animation">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-language text-blue-600 text-3xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold text-gray-900">AI智能翻译</h2>
+                                <p class="text-gray-600">专为证件文档优化的智能翻译引擎</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">150+语言支持</h4>
+                                    <p class="text-gray-600">覆盖全球主流语言，包括小语种</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">格式完美保留</h4>
+                                    <p class="text-gray-600">原版式1:1还原，符合官方要求</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">专业术语准确</h4>
+                                    <p class="text-gray-600">内置各国官方翻译术语库</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">批量处理</h4>
+                                    <p class="text-gray-600">支持多文件同时翻译，效率翻倍</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="window.location.href='translate.html'" class="gradient-bg text-white px-8 py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                            立即免费使用 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="bg-white rounded-2xl shadow-xl p-8">
+                            <h4 class="text-center font-semibold text-gray-700 mb-4">支持的证件类型</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-gray-50 rounded-lg p-4 text-center">
+                                    <i class="fas fa-id-card text-3xl text-indigo-600 mb-2"></i>
+                                    <p class="text-sm font-medium">驾照</p>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-4 text-center">
+                                    <i class="fas fa-passport text-3xl text-purple-600 mb-2"></i>
+                                    <p class="text-sm font-medium">护照</p>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-4 text-center">
+                                    <i class="fas fa-graduation-cap text-3xl text-blue-600 mb-2"></i>
+                                    <p class="text-sm font-medium">成绩单</p>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-4 text-center">
+                                    <i class="fas fa-certificate text-3xl text-green-600 mb-2"></i>
+                                    <p class="text-sm font-medium">证明文件</p>
+                                </div>
+                            </div>
+                            <div class="mt-6 text-center">
+                                <p class="text-sm text-gray-500">以及更多官方文档...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI去水印详细介绍 -->
+        <section class="py-20 px-4 bg-gray-100 scroll-animation">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                            <div class="p-6">
+                                <h4 class="text-center font-semibold text-gray-700 mb-4">处理效果对比</h4>
+                                <!-- 简化的前后对比展示 -->
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-sm text-gray-500 text-center mb-2">处理前</p>
+                                        <div class="bg-gray-100 rounded-lg aspect-square flex items-center justify-center relative">
+                                            <i class="fas fa-image text-6xl text-gray-300"></i>
+                                            <div class="absolute inset-0 flex items-center justify-center">
+                                                <div class="transform rotate-45 text-red-500 font-bold text-xl opacity-50">
+                                                    WATERMARK
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500 text-center mb-2">处理后</p>
+                                        <div class="bg-gray-100 rounded-lg aspect-square flex items-center justify-center">
+                                            <i class="fas fa-image text-6xl text-indigo-400"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-indigo-50 p-4 text-center">
+                                <p class="text-sm text-indigo-700">
+                                    <i class="fas fa-magic mr-2"></i>
+                                    AI智能修复，效果自然无痕
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-1 lg:order-2">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-eraser text-purple-600 text-3xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold text-gray-900">AI去水印</h2>
+                                <p class="text-gray-600">智能识别，完美修复</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">智能识别</h4>
+                                    <p class="text-gray-600">自动检测各类水印位置和类型</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">AI修复背景</h4>
+                                    <p class="text-gray-600">智能生成缺失内容，效果自然</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">保持画质</h4>
+                                    <p class="text-gray-600">处理后图片质量不损失</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">批量处理</h4>
+                                    <p class="text-gray-600">支持多张图片同时处理</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="window.location.href='watermark.html'" class="gradient-bg text-white px-8 py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                            立即免费使用 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI文字编辑详细介绍 -->
+        <section class="py-20 px-4 scroll-animation">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-edit text-emerald-600 text-3xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold text-gray-900">AI文字编辑</h2>
+                                <p class="text-gray-600">图片文字修改，效果媲美原图</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">精准识别</h4>
+                                    <p class="text-gray-600">AI自动识别图片中的文字内容</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">智能匹配字体</h4>
+                                    <p class="text-gray-600">自动匹配原图字体样式和大小</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">背景融合</h4>
+                                    <p class="text-gray-600">新文字与背景完美融合</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">支持多种场景</h4>
+                                    <p class="text-gray-600">海报、截图、证件等各类图片</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="window.location.href='text-edit.html'" class="gradient-bg text-white px-8 py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                            立即免费使用 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <div class="bg-white rounded-2xl shadow-xl p-8">
+                            <h4 class="text-center font-semibold text-gray-700 mb-6">使用场景</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <i class="fas fa-file-alt text-2xl text-blue-600 mr-4"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900">证件信息修改</p>
+                                        <p class="text-sm text-gray-600">快速修改证件扫描件上的文字</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <i class="fas fa-bullhorn text-2xl text-purple-600 mr-4"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900">海报文案调整</p>
+                                        <p class="text-sm text-gray-600">直接在设计图上修改文字内容</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <i class="fas fa-mobile-alt text-2xl text-green-600 mr-4"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900">截图内容编辑</p>
+                                        <p class="text-sm text-gray-600">修改聊天记录、网页截图等</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI图像处理详细介绍 -->
+        <section class="py-20 px-4 bg-gray-100 scroll-animation">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="bg-white rounded-2xl shadow-xl p-8">
+                            <h4 class="text-center font-semibold text-gray-700 mb-6">全能图像处理功能</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="text-center p-4 bg-orange-50 rounded-lg">
+                                    <i class="fas fa-magic text-3xl text-orange-600 mb-2"></i>
+                                    <p class="font-medium text-gray-900">智能美颜</p>
+                                    <p class="text-xs text-gray-600">自然美化，保留特征</p>
+                                </div>
+                                <div class="text-center p-4 bg-pink-50 rounded-lg">
+                                    <i class="fas fa-cut text-3xl text-pink-600 mb-2"></i>
+                                    <p class="font-medium text-gray-900">智能抠图</p>
+                                    <p class="text-xs text-gray-600">精准边缘，发丝级别</p>
+                                </div>
+                                <div class="text-center p-4 bg-indigo-50 rounded-lg">
+                                    <i class="fas fa-image text-3xl text-indigo-600 mb-2"></i>
+                                    <p class="font-medium text-gray-900">背景替换</p>
+                                    <p class="text-xs text-gray-600">一键换背景，效果自然</p>
+                                </div>
+                                <div class="text-center p-4 bg-purple-50 rounded-lg">
+                                    <i class="fas fa-palette text-3xl text-purple-600 mb-2"></i>
+                                    <p class="font-medium text-gray-900">风格转换</p>
+                                    <p class="text-xs text-gray-600">多种艺术风格选择</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-1 lg:order-2">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-wand-magic-sparkles text-orange-600 text-3xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold text-gray-900">AI图像处理</h2>
+                                <p class="text-gray-600">全能P图工具，专业效果一键实现</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">一键美颜</h4>
+                                    <p class="text-gray-600">智能识别五官，自然美化效果</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">专业抠图</h4>
+                                    <p class="text-gray-600">AI精准识别主体，边缘处理细腻</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">智能优化</h4>
+                                    <p class="text-gray-600">自动调整曝光、色彩、清晰度</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">批量处理</h4>
+                                    <p class="text-gray-600">支持多图同时处理，效率更高</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="window.location.href='ai-edit.html'" class="gradient-bg text-white px-8 py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                            立即免费使用 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能对比表 -->
+        <section class="py-20 px-4 scroll-animation">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">功能对比</h2>
+                
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full comparison-table">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="text-left p-6 font-semibold text-gray-900">功能特性</th>
+                                    <th class="text-center p-6">
+                                        <div class="flex flex-col items-center">
+                                            <span class="text-gray-500 text-sm">免费版</span>
+                                            <span class="font-semibold text-gray-900">永久免费</span>
+                                        </div>
+                                    </th>
+                                    <th class="text-center p-6">
+                                        <div class="flex flex-col items-center">
+                                            <span class="text-gray-500 text-sm">专业版</span>
+                                            <span class="font-semibold gradient-text">￥29/月</span>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="p-6 text-gray-700">每日处理次数</td>
+                                    <td class="text-center p-6">10次/天</td>
+                                    <td class="text-center p-6 font-semibold">无限制</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="p-6 text-gray-700">单次处理文件大小</td>
+                                    <td class="text-center p-6">10MB</td>
+                                    <td class="text-center p-6 font-semibold">50MB</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-6 text-gray-700">批量处理</td>
+                                    <td class="text-center p-6">最多3个文件</td>
+                                    <td class="text-center p-6 font-semibold">最多20个文件</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="p-6 text-gray-700">处理速度</td>
+                                    <td class="text-center p-6">标准速度</td>
+                                    <td class="text-center p-6 font-semibold">高速优先</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-6 text-gray-700">输出质量</td>
+                                    <td class="text-center p-6">高质量</td>
+                                    <td class="text-center p-6 font-semibold">超高质量</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="p-6 text-gray-700">云端存储</td>
+                                    <td class="text-center p-6">7天</td>
+                                    <td class="text-center p-6 font-semibold">永久保存</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-6 text-gray-700">API接口</td>
+                                    <td class="text-center p-6">
+                                        <i class="fas fa-times text-gray-400"></i>
+                                    </td>
+                                    <td class="text-center p-6">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="p-6 text-gray-700">技术支持</td>
+                                    <td class="text-center p-6">社区支持</td>
+                                    <td class="text-center p-6 font-semibold">7×24专属客服</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <button onclick="window.location.href='pricing.html'" class="gradient-bg text-white px-8 py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                        升级到专业版 <i class="fas fa-crown ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 常见问题 -->
+        <section class="py-20 px-4 bg-gray-100 scroll-animation">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">常见问题</h2>
+                
+                <div class="space-y-4">
+                    <div class="bg-white rounded-xl p-6">
+                        <button class="w-full text-left flex items-center justify-between" onclick="toggleFAQ(1)">
+                            <h3 class="font-semibold text-gray-900">真的是永久免费吗？</h3>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform" id="faq-icon-1"></i>
+                        </button>
+                        <div class="mt-4 text-gray-600 hidden" id="faq-content-1">
+                            是的！我们承诺基础功能永久免费，无需注册即可使用。每天有10次免费处理机会，足够满足日常需求。如果需要更多次数或高级功能，可以选择升级到专业版。
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6">
+                        <button class="w-full text-left flex items-center justify-between" onclick="toggleFAQ(2)">
+                            <h3 class="font-semibold text-gray-900">处理后的文件会保存多久？</h3>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform" id="faq-icon-2"></i>
+                        </button>
+                        <div class="mt-4 text-gray-600 hidden" id="faq-content-2">
+                            免费用户的文件会在云端保存7天，期间可以随时下载。专业版用户享有永久云存储空间，所有处理记录都会保存，方便随时查看和下载。
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6">
+                        <button class="w-full text-left flex items-center justify-between" onclick="toggleFAQ(3)">
+                            <h3 class="font-semibold text-gray-900">支持哪些文件格式？</h3>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform" id="faq-icon-3"></i>
+                        </button>
+                        <div class="mt-4 text-gray-600 hidden" id="faq-content-3">
+                            我们支持主流的图片格式（JPG、PNG、GIF、BMP、WEBP）和文档格式（PDF、DOC、DOCX）。不同功能支持的格式略有差异，具体可在使用时查看。
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6">
+                        <button class="w-full text-left flex items-center justify-between" onclick="toggleFAQ(4)">
+                            <h3 class="font-semibold text-gray-900">我的数据安全吗？</h3>
+                            <i class="fas fa-chevron-down text-gray-400 transition-transform" id="faq-icon-4"></i>
+                        </button>
+                        <div class="mt-4 text-gray-600 hidden" id="faq-content-4">
+                            绝对安全！我们采用银行级加密技术保护您的数据。所有文件传输都通过HTTPS加密，处理完成后会自动清理服务器缓存。我们严格遵守隐私政策，绝不会查看或分享您的文件。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA区域 -->
+        <section class="py-20 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    准备好体验AI的魔力了吗？
+                </h2>
+                <p class="text-xl text-gray-600 mb-8">
+                    无需注册，立即开始您的第一次AI图像处理
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button onclick="window.location.href='home.html#features'" class="gradient-bg text-white px-8 py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                        开始免费使用 <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <button onclick="window.location.href='#'" class="bg-white text-gray-700 border-2 border-gray-300 px-8 py-4 rounded-xl font-medium text-lg hover:border-indigo-600 hover:text-indigo-600 transition-all">
+                        查看使用教程 <i class="fas fa-play-circle ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部信息 -->
+        <footer class="bg-white border-t border-gray-100 py-8">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                        <i class="fas fa-magic gradient-text text-xl"></i>
+                        <span class="font-medium text-gray-700">智影AI助手</span>
+                        <span class="text-sm text-gray-500">- 永久免费的AI图像处理器</span>
+                    </div>
+                    <div class="flex items-center space-x-6 text-sm text-gray-500">
+                        <a href="#" class="hover:text-indigo-600">关于我们</a>
+                        <a href="#" class="hover:text-indigo-600">使用条款</a>
+                        <a href="#" class="hover:text-indigo-600">隐私政策</a>
+                        <a href="#" class="hover:text-indigo-600">联系我们</a>
+                    </div>
+                </div>
+                <div class="text-center mt-6 text-xs text-gray-400">
+                    © 2025 智影AI助手. All rights reserved. 
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // FAQ折叠功能
+        function toggleFAQ(id) {
+            const content = document.getElementById(`faq-content-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animation').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    section.style.transition = 'all 0.6s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

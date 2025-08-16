@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智影AI助手 - 支付</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); }
+        .gradient-text { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        .payment-method {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .payment-method:hover {
+            border-color: #6366F1;
+            background-color: #F3F4F6;
+        }
+        .payment-method.selected {
+            border-color: #6366F1;
+            background-color: #EEF2FF;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .slide-down { animation: slideDown 0.3s ease-out; }
+        .countdown {
+            background: linear-gradient(135deg, #EF4444 0%, #F59E0B 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="home.html" class="flex items-center">
+                        <i class="fas fa-magic gradient-text text-2xl mr-2"></i>
+                        <span class="text-xl font-bold gradient-text">智影AI助手</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-600">
+                        <i class="fas fa-shield-alt text-green-500 mr-1"></i>
+                        安全支付
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="pt-20 pb-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 支付步骤指示器 -->
+            <div class="mb-8">
+                <div class="flex items-center justify-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-semibold">
+                            1
+                        </div>
+                        <span class="ml-3 text-gray-900 font-medium">确认订单</span>
+                    </div>
+                    <div class="w-20 h-1 bg-indigo-600 mx-4"></div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-semibold">
+                            2
+                        </div>
+                        <span class="ml-3 text-gray-900 font-medium">选择支付</span>
+                    </div>
+                    <div class="w-20 h-1 bg-gray-300 mx-4"></div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-semibold">
+                            3
+                        </div>
+                        <span class="ml-3 text-gray-600 font-medium">支付成功</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 左侧：支付信息 -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- 订单信息 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">订单信息</h3>
+                        
+                        <div class="flex items-start justify-between p-4 bg-gray-50 rounded-xl">
+                            <div class="flex items-start">
+                                <div class="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center text-white mr-4">
+                                    <i class="fas fa-crown text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">专业版会员</h4>
+                                    <p class="text-sm text-gray-600">每月500次使用 + 批量处理 + 20GB存储</p>
+                                    <p class="text-xs text-gray-500 mt-1">订阅周期：月付</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-bold gradient-text">¥99</p>
+                                <p class="text-sm text-gray-500">/月</p>
+                            </div>
+                        </div>
+
+                        <!-- 优惠码 -->
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">优惠码</label>
+                            <div class="flex gap-3">
+                                <input type="text" 
+                                       class="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                       placeholder="请输入优惠码">
+                                <button class="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors">
+                                    应用
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 支付方式 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">选择支付方式</h3>
+                        
+                        <div class="space-y-4">
+                            <!-- 支付宝 -->
+                            <div class="payment-method border-2 border-gray-200 rounded-xl p-4 flex items-center justify-between selected">
+                                <div class="flex items-center">
+                                    <input type="radio" name="payment" id="alipay" checked class="w-4 h-4 text-indigo-600">
+                                    <label for="alipay" class="ml-3 flex items-center cursor-pointer">
+                                        <img src="https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg" 
+                                             alt="支付宝" class="h-8 mr-3">
+                                        <span class="font-medium text-gray-900">支付宝</span>
+                                    </label>
+                                </div>
+                                <span class="text-sm text-gray-500">推荐</span>
+                            </div>
+
+                            <!-- 微信支付 -->
+                            <div class="payment-method border-2 border-gray-200 rounded-xl p-4 flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <input type="radio" name="payment" id="wechat" class="w-4 h-4 text-indigo-600">
+                                    <label for="wechat" class="ml-3 flex items-center cursor-pointer">
+                                        <i class="fab fa-weixin text-green-500 text-3xl mr-3"></i>
+                                        <span class="font-medium text-gray-900">微信支付</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 银联 -->
+                            <div class="payment-method border-2 border-gray-200 rounded-xl p-4 flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <input type="radio" name="payment" id="unionpay" class="w-4 h-4 text-indigo-600">
+                                    <label for="unionpay" class="ml-3 flex items-center cursor-pointer">
+                                        <div class="w-12 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold text-xs mr-3">
+                                            银联
+                                        </div>
+                                        <span class="font-medium text-gray-900">银联支付</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Apple Pay -->
+                            <div class="payment-method border-2 border-gray-200 rounded-xl p-4 flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <input type="radio" name="payment" id="applepay" class="w-4 h-4 text-indigo-600">
+                                    <label for="applepay" class="ml-3 flex items-center cursor-pointer">
+                                        <i class="fab fa-apple text-gray-800 text-3xl mr-3"></i>
+                                        <span class="font-medium text-gray-900">Apple Pay</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 发票信息 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">发票信息</h3>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="w-4 h-4 text-indigo-600 rounded">
+                                <span class="ml-2 text-sm text-gray-600">需要发票</span>
+                            </label>
+                        </div>
+                        
+                        <div id="invoiceForm" class="hidden slide-down space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <button type="button" class="invoice-type px-4 py-2 border-2 border-indigo-600 bg-indigo-50 rounded-lg text-indigo-600 font-medium">
+                                    个人发票
+                                </button>
+                                <button type="button" class="invoice-type px-4 py-2 border-2 border-gray-300 rounded-lg text-gray-600 font-medium">
+                                    企业发票
+                                </button>
+                            </div>
+                            
+                            <input type="text" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                   placeholder="发票抬头">
+                            
+                            <input type="email" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                   placeholder="接收邮箱">
+                        </div>
+                    </div>
+
+                    <!-- 服务协议 -->
+                    <div class="flex items-start">
+                        <input type="checkbox" checked class="w-4 h-4 text-indigo-600 rounded mt-0.5">
+                        <span class="ml-2 text-sm text-gray-600">
+                            我已阅读并同意
+                            <a href="#" class="text-indigo-600 hover:text-indigo-700">《服务协议》</a>
+                            和
+                            <a href="#" class="text-indigo-600 hover:text-indigo-700">《自动续费协议》</a>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 右侧：订单汇总 -->
+                <div class="space-y-6">
+                    <!-- 订单汇总 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">订单汇总</h3>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">专业版会员（月付）</span>
+                                <span class="font-medium">¥99.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">优惠</span>
+                                <span class="text-green-600">-¥0.00</span>
+                            </div>
+                            <div class="pt-4 border-t">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-semibold">应付金额</span>
+                                    <span class="text-2xl font-bold gradient-text">¥99.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 限时优惠提示 -->
+                        <div class="countdown text-white rounded-xl p-4 mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium">限时优惠</span>
+                                <span class="text-sm">还剩 23:59:45</span>
+                            </div>
+                            <p class="text-sm text-white/90">年付立享8折优惠，仅限今日！</p>
+                        </div>
+
+                        <!-- 立即支付按钮 -->
+                        <button id="payButton" class="w-full gradient-bg text-white py-4 rounded-xl font-medium hover-scale shadow-xl text-lg">
+                            立即支付 ¥99.00
+                        </button>
+
+                        <!-- 安全保障 -->
+                        <div class="mt-6 space-y-3">
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-shield-alt text-green-500 mr-2"></i>
+                                <span>支付安全加密保护</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-undo text-blue-500 mr-2"></i>
+                                <span>7天无理由退款</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-headset text-indigo-500 mr-2"></i>
+                                <span>7×24小时客服支持</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 支付帮助 -->
+                    <div class="bg-blue-50 rounded-xl p-4">
+                        <h4 class="font-semibold text-gray-900 mb-2">
+                            <i class="fas fa-question-circle text-blue-500 mr-2"></i>需要帮助？
+                        </h4>
+                        <p class="text-sm text-gray-600 mb-3">
+                            如遇到支付问题，请联系客服
+                        </p>
+                        <div class="flex space-x-3">
+                            <button class="flex-1 bg-white text-blue-600 py-2 rounded-lg text-sm font-medium hover:bg-blue-100 transition-colors">
+                                <i class="fas fa-comments mr-1"></i>在线客服
+                            </button>
+                            <button class="flex-1 bg-white text-blue-600 py-2 rounded-lg text-sm font-medium hover:bg-blue-100 transition-colors">
+                                <i class="fas fa-phone mr-1"></i>电话支持
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 支付模态框 -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center">
+            <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-qrcode text-white text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">扫码支付</h3>
+            <p class="text-gray-600 mb-6">请使用支付宝扫描下方二维码完成支付</p>
+            
+            <!-- 二维码占位 -->
+            <div class="w-64 h-64 bg-gray-200 rounded-xl mx-auto mb-6 flex items-center justify-center">
+                <span class="text-gray-500">二维码加载中...</span>
+            </div>
+            
+            <div class="text-sm text-gray-600 mb-6">
+                支付金额：<span class="text-xl font-bold gradient-text">¥99.00</span>
+            </div>
+            
+            <button onclick="closePaymentModal()" class="text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times-circle text-3xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 支付方式选择
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', () => {
+                document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+                method.classList.add('selected');
+                method.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+
+        // 发票信息展开/收起
+        const invoiceCheckbox = document.querySelector('input[type="checkbox"]');
+        const invoiceForm = document.getElementById('invoiceForm');
+        
+        invoiceCheckbox.addEventListener('change', () => {
+            if (invoiceCheckbox.checked) {
+                invoiceForm.classList.remove('hidden');
+            } else {
+                invoiceForm.classList.add('hidden');
+            }
+        });
+
+        // 发票类型切换
+        document.querySelectorAll('.invoice-type').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.invoice-type').forEach(b => {
+                    b.classList.remove('border-indigo-600', 'bg-indigo-50', 'text-indigo-600');
+                    b.classList.add('border-gray-300', 'text-gray-600');
+                });
+                btn.classList.remove('border-gray-300', 'text-gray-600');
+                btn.classList.add('border-indigo-600', 'bg-indigo-50', 'text-indigo-600');
+            });
+        });
+
+        // 支付按钮点击
+        document.getElementById('payButton').addEventListener('click', () => {
+            document.getElementById('paymentModal').classList.remove('hidden');
+            
+            // 模拟支付成功
+            setTimeout(() => {
+                window.location.href = 'payment-success.html';
+            }, 3000);
+        });
+
+        // 关闭支付模态框
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+        }
+
+        // 倒计时
+        function updateCountdown() {
+            const countdownElement = document.querySelector('.countdown span.text-sm');
+            // 这里简化处理，实际应该计算真实剩余时间
+            // countdownElement.textContent = '还剩 23:59:45';
+        }
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>

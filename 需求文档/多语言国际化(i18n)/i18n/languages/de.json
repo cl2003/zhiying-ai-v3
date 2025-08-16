@@ -1,0 +1,475 @@
+{
+  "common": {
+    "appName": "Zhiying AI-Assistent",
+    "tagline": "Für Immer Kostenloser AI-Bildprozessor - Keine Anmeldung Erforderlich",
+    "philosophy": "Einfach, Praktisch, Schnell, Hohe Qualität",
+    "free": "Kostenlos",
+    "freeBadge": "Für Immer Kostenlos · Keine Anmeldung",
+    "start": "Jetzt Starten",
+    "learnMore": "Mehr Erfahren",
+    "uploadFile": "Datei Hochladen",
+    "download": "Herunterladen",
+    "processing": "Verarbeitung...",
+    "complete": "Fertig",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "save": "Speichern",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "view": "Ansehen",
+    "share": "Teilen",
+    "help": "Hilfe",
+    "settings": "Einstellungen",
+    "language": "Sprache",
+    "quota": "Kontingent",
+    "quotaRemaining": "Heute Verbleibend",
+    "times": "mal",
+    "unlimited": "Unbegrenzt",
+    "upgrade": "Upgrade",
+    "professional": "Professional",
+    "enterprise": "Enterprise"
+  },
+  "navigation": {
+    "home": "Startseite",
+    "features": "Funktionen",
+    "pricing": "Preise",
+    "howToUse": "Anleitung",
+    "about": "Über Uns",
+    "contact": "Kontakt",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "dashboard": "Dashboard"
+  },
+  "home": {
+    "title": "AI-Bildverarbeitung, Für Immer Kostenlos",
+    "subtitle": "Keine Registrierung, sofortiger Zugang, in 10 Sekunden fertig",
+    "features": {
+      "free": "Immer Kostenlos",
+      "noLogin": "Keine Anmeldung",
+      "quality": "Professionelle Qualität"
+    },
+    "fourFeatures": {
+      "translate": {
+        "title": "AI-Intelligente Übersetzung",
+        "description": "Über 150 Sprachen\nBehält das Originalformat",
+        "button": "Jetzt Nutzen"
+      },
+      "watermark": {
+        "title": "AI-Wasserzeichenentfernung",
+        "description": "Intelligente Erkennung\nNatürliche Hintergrundwiederherstellung",
+        "button": "Jetzt Nutzen"
+      },
+      "textEdit": {
+        "title": "AI-Texteditor",
+        "description": "Präzise Erkennung\nIntelligente Schriftanpassung",
+        "button": "Jetzt Nutzen"
+      },
+      "imageProcess": {
+        "title": "AI-Bildverarbeitung",
+        "description": "Intelligente Verschönerung\nHintergrundentfernung und mehr",
+        "button": "Jetzt Nutzen"
+      }
+    },
+    "stats": {
+      "activeUsers": "Aktive Nutzer",
+      "todayProcessed": "Heute Verarbeitet",
+      "avgTime": "Durchschnittliche Zeit",
+      "satisfaction": "Zufriedenheit",
+      "seconds": "Sekunden"
+    },
+    "steps": {
+      "title": "Drei Einfache Schritte",
+      "step1": {
+        "number": "1",
+        "title": "Funktion Wählen",
+        "description": "Gewünschte Funktion anklicken"
+      },
+      "step2": {
+        "number": "2",
+        "title": "Datei Hochladen",
+        "description": "Ziehen oder klicken"
+      },
+      "step3": {
+        "number": "3",
+        "title": "Ergebnis Herunterladen",
+        "description": "AI-Verarbeitung abgeschlossen"
+      }
+    },
+    "footer": {
+      "description": "Für Immer Kostenloser AI-Bildprozessor",
+      "links": {
+        "about": "Über Uns",
+        "terms": "Nutzungsbedingungen",
+        "privacy": "Datenschutz",
+        "contact": "Kontakt"
+      },
+      "copyright": "© 2025 Zhiying AI-Assistent. Alle Rechte vorbehalten."
+    }
+  },
+  "features": {
+    "title": "Leistungsstarke AI-Funktionen, Einfache Benutzererfahrung",
+    "subtitle": "Vier Kernfunktionen für alle Ihre Bildverarbeitungsbedürfnisse",
+    "highlights": {
+      "fast": "Durchschnittlich 10s",
+      "secure": "Datenverschlüsselung",
+      "languages": "Über 150 Sprachen"
+    },
+    "translate": {
+      "title": "AI-Intelligente Übersetzung",
+      "subtitle": "Intelligenter Übersetzungsmotor optimiert für Dokumente",
+      "features": {
+        "languages": {
+          "title": "Über 150 Sprachen",
+          "description": "Deckt die wichtigsten Weltsprachen ab"
+        },
+        "format": {
+          "title": "Perfekte Formaterhaltung",
+          "description": "1:1 Originalformat-Beibehaltung"
+        },
+        "accuracy": {
+          "title": "Professionelle Terminologie",
+          "description": "Integrierte offizielle Übersetzungsdatenbanken"
+        },
+        "batch": {
+          "title": "Stapelverarbeitung",
+          "description": "Mehrere Dateien gleichzeitig"
+        }
+      },
+      "supportedDocs": {
+        "title": "Unterstützte Dokumenttypen",
+        "license": "Führerschein",
+        "passport": "Reisepass",
+        "transcript": "Zeugnis",
+        "certificate": "Zertifikate",
+        "more": "Und weitere offizielle Dokumente..."
+      },
+      "useCases": {
+        "title": "Anwendungsfälle",
+        "case1": "Führerschein- und Passübersetzung",
+        "case2": "Übersetzung akademischer Zeugnisse",
+        "case3": "Verträge und Geschäftsdokumente",
+        "case4": "Medizinische Berichte und Rezepte"
+      },
+      "tip": "AI identifiziert automatisch Dokumenttypen und verwendet professionelle Terminologiedatenbanken"
+    },
+    "comparison": {
+      "title": "Funktionsvergleich",
+      "features": {
+        "dailyQuota": "Tägliches Kontingent",
+        "fileSize": "Maximale Dateigröße",
+        "batchProcess": "Stapelverarbeitung",
+        "speed": "Geschwindigkeit",
+        "quality": "Qualität",
+        "storage": "Speicher",
+        "api": "API-Zugang",
+        "support": "Support"
+      },
+      "free": {
+        "title": "Kostenloser Plan",
+        "subtitle": "Immer Kostenlos",
+        "dailyQuota": "10 mal/Tag",
+        "fileSize": "10MB",
+        "batchProcess": "Bis zu 3 Dateien",
+        "speed": "Standardgeschwindigkeit",
+        "quality": "Hohe Qualität",
+        "storage": "7 Tage",
+        "api": false,
+        "support": "Community-Support"
+      },
+      "pro": {
+        "title": "Professional",
+        "price": "€4.49/Monat",
+        "dailyQuota": "Unbegrenzt",
+        "fileSize": "50MB",
+        "batchProcess": "Bis zu 20 Dateien",
+        "speed": "Prioritätsverarbeitung",
+        "quality": "Ultra hohe Qualität",
+        "storage": "Dauerhaft",
+        "api": true,
+        "support": "24/7 Support"
+      },
+      "upgradeButton": "Zu Pro Upgraden"
+    },
+    "faq": {
+      "title": "Häufig Gestellte Fragen",
+      "q1": {
+        "question": "Ist es wirklich für immer kostenlos?",
+        "answer": "Ja! Wir versprechen, dass die Grundfunktionen für immer kostenlos bleiben, ohne Registrierung. Sie erhalten 10 kostenlose Nutzungen pro Tag, was für die meisten täglichen Bedürfnisse ausreicht. Wenn Sie mehr oder erweiterte Funktionen benötigen, können Sie auf Pro upgraden."
+      },
+      "q2": {
+        "question": "Wie lange werden verarbeitete Dateien gespeichert?",
+        "answer": "Dateien kostenloser Nutzer werden 7 Tage in der Cloud gespeichert und können jederzeit heruntergeladen werden. Pro-Nutzer genießen permanenten Cloud-Speicher mit allen gespeicherten Verarbeitungsprotokollen."
+      },
+      "q3": {
+        "question": "Welche Dateiformate werden unterstützt?",
+        "answer": "Wir unterstützen die wichtigsten Bildformate (JPG, PNG, GIF, BMP, WEBP) und Dokumentformate (PDF, DOC, DOCX). Verschiedene Funktionen unterstützen leicht unterschiedliche Formate."
+      },
+      "q4": {
+        "question": "Sind meine Daten sicher?",
+        "answer": "Absolut! Wir verwenden Verschlüsselung auf Bankniveau zum Schutz Ihrer Daten. Alle Dateiübertragungen sind über HTTPS verschlüsselt, und Server-Caches werden nach der Verarbeitung automatisch gelöscht."
+      }
+    },
+    "cta": {
+      "title": "Bereit, die Magie der AI zu Erleben?",
+      "subtitle": "Keine Registrierung, starten Sie jetzt Ihre erste AI-Bildverarbeitung",
+      "startButton": "Kostenlos Starten",
+      "tutorialButton": "Tutorial Ansehen"
+    }
+  },
+  "translate": {
+    "pageTitle": "AI-Intelligente Übersetzung - Zhiying AI-Assistent",
+    "steps": {
+      "upload": "Datei Hochladen",
+      "translate": "Mit AI Übersetzen",
+      "download": "Ergebnis Herunterladen"
+    },
+    "upload": {
+      "dragText": "Dateien hier ablegen",
+      "clickText": "oder klicken zum Auswählen",
+      "supportText": "Unterstützt PDF, JPG, PNG, DOC, DOCX bis 10MB",
+      "changeFile": "Datei Ändern"
+    },
+    "languages": {
+      "source": "Ausgangssprache",
+      "target": "Zielsprache",
+      "auto": "Automatisch Erkennen",
+      "chinese": "Chinesisch",
+      "english": "Englisch",
+      "japanese": "Japanisch",
+      "korean": "Koreanisch",
+      "french": "Französisch",
+      "german": "Deutsch",
+      "spanish": "Spanisch"
+    },
+    "processing": {
+      "title": "Übersetzung läuft...",
+      "subtitle": "AI verarbeitet Ihr Dokument, bitte warten",
+      "timeRemaining": "Verbleibende Zeit",
+      "seconds": "Sekunden"
+    },
+    "result": {
+      "title": "Übersetzung Abgeschlossen!",
+      "preview": "Übersetzungsvorschau",
+      "viewDetails": "Details Anzeigen",
+      "original": "Original",
+      "translated": "Übersetzung",
+      "downloadButton": "Übersetzung Herunterladen",
+      "satisfaction": {
+        "title": "Wie war die Übersetzung?",
+        "good": "Gut",
+        "bad": "Nicht Gut"
+      }
+    },
+    "upgrade": {
+      "title": "Möchten Sie Mehr? Upgraden Sie zu Pro",
+      "features": "Unbegrenzte Nutzung · 50MB Dateien · Stapelübersetzung · Prioritätsverarbeitung",
+      "price": "€4.49/Monat"
+    },
+    "footer": {
+      "features": "Über 150 Sprachen · Format erhalten · Professionelle Genauigkeit",
+      "learnMore": "Mehr Erfahren",
+      "faq": "FAQ"
+    }
+  },
+  "errors": {
+    "fileTooBig": "Dateigröße darf 10MB nicht überschreiten, upgraden Sie zu Pro für 50MB Support",
+    "unsupportedFormat": "Nicht unterstütztes Dateiformat",
+    "uploadFailed": "Upload fehlgeschlagen, bitte erneut versuchen",
+    "processingFailed": "Verarbeitung fehlgeschlagen, bitte erneut versuchen",
+    "networkError": "Netzwerkfehler, überprüfen Sie Ihre Verbindung",
+    "quotaExceeded": "Tägliches Kontingent überschritten",
+    "serverError": "Serverfehler, bitte später erneut versuchen"
+  },
+  "watermark": {
+    "pageTitle": "AI-Wasserzeichenentfernung - Zhiying AI-Assistent",
+    "description": "AI erkennt automatisch Wasserzeichen und repariert Hintergründe intelligent mit natürlichen Ergebnissen",
+    "viewExample": "Beispiel Ansehen",
+    "removeButton": "Wasserzeichen Entfernen",
+    "upload": {
+      "dragText": "Bilder hier ablegen",
+      "clickText": "oder klicken zum Auswählen",
+      "supportText": "Unterstützt JPG, PNG, WEBP bis 10MB",
+      "changeImage": "Bild Ändern"
+    },
+    "example": {
+      "before": "Vorher",
+      "after": "Nachher",
+      "originalAlt": "Original Beispiel",
+      "resultAlt": "Ergebnis Beispiel"
+    },
+    "processing": {
+      "title": "AI-Verarbeitung läuft...",
+      "subtitle": "Wasserzeichen wird erkannt und entfernt, bitte warten",
+      "step1": "Wasserzeichen Erkennen",
+      "step2": "Wasserzeichen Entfernen",
+      "step3": "Hintergrund Reparieren"
+    },
+    "result": {
+      "title": "Wasserzeichen Entfernt!",
+      "comparison": "Effekt-Vergleich",
+      "original": "Original",
+      "processed": "Verarbeitet",
+      "originalSimulated": "Original (Simuliert)",
+      "downloadButton": "Wasserzeichenfreies Bild Herunterladen",
+      "processAnother": "Anderes Bild Verarbeiten"
+    },
+    "upgrade": {
+      "title": "Müssen Sie mehr Bilder verarbeiten?",
+      "features": "Upgraden Sie zu Pro für unbegrenzte Wasserzeichenentfernung · Stapelverarbeitung · 4K HD-Unterstützung"
+    },
+    "footer": {
+      "features": "Intelligente Erkennung aller Wasserzeichen · AI-Hintergrundreparatur · Natürliche nahtlose Ergebnisse",
+      "learnMore": "Mehr Erfahren",
+      "tutorial": "Tutorial"
+    }
+  },
+  "textEdit": {
+    "pageTitle": "AI-Texteditor - Zhiying AI-Assistent",
+    "description": "Text in Bildern direkt bearbeiten, AI passt Schriftarten intelligent an mit natürlichen Ergebnissen",
+    "tips": "Tipps",
+    "detectButton": "Text Erkennen",
+    "upload": {
+      "dragText": "Bilder hier ablegen",
+      "clickText": "oder klicken um Bilder auszuwählen",
+      "supportText": "Unterstützt Bilder mit Text, wie Screenshots, Poster, Dokumente",
+      "changeImage": "Bild Ändern"
+    },
+    "useCases": {
+      "chat": "Chat-Screenshots",
+      "poster": "Poster-Text",
+      "document": "Dokument-Info"
+    },
+    "detecting": {
+      "title": "Text wird erkannt...",
+      "subtitle": "AI analysiert den Textinhalt im Bild"
+    },
+    "edit": {
+      "detected": "Erkannt",
+      "textItems": "Textelemente",
+      "instruction": "Klicken Sie auf den hervorgehobenen Text unten zum Bearbeiten",
+      "originalText": "Originaltext:",
+      "newTextPlaceholder": "Neuen Text eingeben",
+      "applyButton": "Änderungen Anwenden",
+      "sampleText1": "Willkommen bei unserem Service",
+      "sampleText2": "Einfach zu verwenden und bearbeiten",
+      "sampleText3": "AI passt Schriftarten intelligent an",
+      "sampleText4": "Natürliche und realistische Ergebnisse",
+      "sampleText5": "Klicken zum Bearbeiten des Textes"
+    },
+    "processing": {
+      "title": "Verarbeitung läuft...",
+      "subtitle": "AI ersetzt Text und optimiert Effekte"
+    },
+    "result": {
+      "title": "Textbearbeitung abgeschlossen!",
+      "downloadButton": "Bearbeitetes Bild herunterladen",
+      "continueEdit": "Bearbeitung fortsetzen"
+    },
+    "upgrade": {
+      "title": "Benötigen Sie leistungsstärkere Bearbeitungsfunktionen?",
+      "features": "Pro-Version unterstützt Stapelersetzmung · Erweiterte Schrifteffekte · PSD-Export",
+      "button": "Pro Kennenlernen"
+    },
+    "footer": {
+      "features": "Präzise Texterkennung · Intelligente Schriftanpassung · Natürliche realistische Ergebnisse",
+      "learnMore": "Weitere Funktionen kennenlernen",
+      "tutorial": "Video-Tutorial"
+    }
+  },
+  "aiEdit": {
+    "pageTitle": "KI-Bildbearbeitung - Zhiying KI-Assistent",
+    "selectFeature": "Verarbeitungsfunktion Auswählen",
+    "processButton": "Verarbeitung Starten",
+    "features": {
+      "beautify": {
+        "title": "Ein-Klick-Verschönerung",
+        "description": "Natürliche Porträtverbesserung"
+      },
+      "background": {
+        "title": "Intelligente Hintergrundentfernung",
+        "description": "Hintergrund ändern"
+      },
+      "enhance": {
+        "title": "Bildverbesserung",
+        "description": "Klarheit verbessern"
+      },
+      "style": {
+        "title": "Stilübertragung",
+        "description": "Künstlerische Effekte"
+      }
+    },
+    "upload": {
+      "dragText": "Bild hierher ziehen",
+      "clickText": "oder klicken, um Bild auszuwählen",
+      "supportText": "Unterstützt JPG, PNG, WEBP-Formate, maximal 10MB",
+      "changeImage": "Bild Ändern"
+    },
+    "options": {
+      "beautify": {
+        "intensity": "Verschönerungsintensität",
+        "natural": "Natürlich",
+        "fresh": "Frisch",
+        "professional": "Professionell"
+      },
+      "background": {
+        "selectNew": "Neuen Hintergrund Auswählen",
+        "transparent": "Transparent"
+      },
+      "enhance": {
+        "selectScale": "Verbesserungsmaßstab Auswählen",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x",
+        "proOnly": "(Nur Pro)"
+      },
+      "style": {
+        "selectStyle": "Kunststil Auswählen",
+        "oilPainting": "Ölgemälde",
+        "sketch": "Skizze",
+        "watercolor": "Aquarell"
+      }
+    },
+    "processing": {
+      "title": "KI Verarbeitet...",
+      "beautify": "Verschönerungseffekte werden angewendet",
+      "background": "Hintergrund wird intelligent entfernt",
+      "enhance": "Bildqualität wird verbessert",
+      "style": "Stil wird konvertiert"
+    },
+    "result": {
+      "title": "Verarbeitung Abgeschlossen!",
+      "viewOriginal": "Original Anzeigen",
+      "viewEffect": "Effekt Anzeigen",
+      "downloadButton": "Bild Herunterladen",
+      "shareButton": "Teilen",
+      "processAnother": "Anderes Bild Verarbeiten"
+    },
+    "upgrade": {
+      "title": "Weitere Professionelle Funktionen Freischalten",
+      "features": "8x Super-Auflösung · Stapelverarbeitung · Erweiterte Filter · RAW-Format-Unterstützung",
+      "button": "Auf Pro Upgraden"
+    },
+    "footer": {
+      "features": "KI Intelligente Verschönerung · Professionelle Hintergrundentfernung · Bildverbesserung · Stilübertragung",
+      "learnMore": "Weitere Funktionen Entdecken",
+      "tips": "Nutzungstipps"
+    },
+    "errors": {
+      "selectFeature": "Bitte wählen Sie eine Verarbeitungsfunktion aus"
+    }
+  },
+  "pricing": {
+    "title": "Wählen Sie Ihren Plan",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "save": "Sparen",
+    "mostPopular": "Am Beliebtesten",
+    "currentPlan": "Aktueller Plan",
+    "choosePlan": "Plan Wählen",
+    "contactSales": "Vertrieb Kontaktieren",
+    "features": {
+      "included": "Was ist Enthalten",
+      "everything": "Alles enthalten, plus:"
+    }
+  }
+}

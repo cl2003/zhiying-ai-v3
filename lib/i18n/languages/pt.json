@@ -1,0 +1,37 @@
+{
+  "common": {
+    "appName": "Assistente IA Zhiying",
+    "tagline": "Processador de Imagens IA Grátis para Sempre",
+    "slogan": "Simples, Conveniente, Rápido, Alta Qualidade",
+    "loading": "Carregando...",
+    "error": "Erro",
+    "success": "Sucesso",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "download": "Baixar",
+    "upload": "Enviar"
+  },
+  "navigation": {
+    "home": "Início",
+    "features": "Recursos",
+    "pricing": "Preços",
+    "login": "Entrar",
+    "register": "Cadastrar"
+  },
+  "home": {
+    "title": "Processamento de Imagens IA, Grátis para Sempre",
+    "subtitle": "Sem registro necessário, pronto para usar, feito em 10 segundos"
+  },
+  "pricing": {
+    "free": {
+      "name": "Plano Gratuito",
+      "price": "€0",
+      "period": "/mês"
+    },
+    "professional": {
+      "name": "Plano Profissional",
+      "price": "€12",
+      "period": "/mês"
+    }
+  }
+}

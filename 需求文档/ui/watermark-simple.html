@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI去水印 - 智影AI助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/js/toast.js"></script>
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); }
+        .gradient-text { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .upload-area { 
+            border: 3px dashed #E5E7EB; 
+            transition: all 0.3s ease;
+            min-height: 300px;
+        }
+        .upload-area:hover { 
+            border-color: #8B5CF6; 
+            background-color: #F9FAFB;
+        }
+        .upload-area.dragging {
+            border-color: #8B5CF6;
+            background-color: #F3E8FF;
+            border-style: solid;
+        }
+        .free-badge {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .processing-animation {
+            animation: processing 1.5s ease-in-out infinite;
+        }
+        @keyframes processing {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+        .before-after-slider {
+            position: relative;
+            overflow: hidden;
+            cursor: ew-resize;
+        }
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            cursor: ew-resize;
+        }
+        .slider-handle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 简化的顶部导航 -->
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-eraser text-purple-600 text-xl"></i>
+                        <span class="text-lg font-semibold text-gray-900">AI去水印</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="free-badge text-white text-xs px-3 py-1 rounded-full">
+                        永久免费
+                    </span>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500">今日剩余</p>
+                        <p class="text-sm font-semibold text-gray-900" id="quotaCount">10次</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- 简单的说明 -->
+        <div class="bg-purple-50 rounded-xl p-4 mb-8 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-magic text-purple-600 text-lg"></i>
+                <span class="text-sm text-gray-700">AI自动识别水印，智能修复背景，效果自然无痕</span>
+            </div>
+            <button class="text-purple-600 text-sm hover:text-purple-700">
+                <i class="fas fa-play-circle mr-1"></i>查看示例
+            </button>
+        </div>
+
+        <!-- 主要上传区域 -->
+        <div class="bg-white rounded-2xl shadow-sm p-8" id="uploadSection">
+            <!-- 上传区域 -->
+            <div class="upload-area rounded-xl p-12 text-center cursor-pointer relative" id="uploadArea">
+                <input type="file" class="hidden" id="fileInput" accept="image/*">
+                
+                <div id="uploadPrompt">
+                    <i class="fas fa-image text-6xl text-gray-300 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-gray-700 mb-2">拖拽图片到此处</h3>
+                    <p class="text-gray-500 mb-4">或点击选择图片</p>
+                    <p class="text-sm text-gray-400">支持 JPG、PNG、WEBP 格式，最大 10MB</p>
+                </div>
+
+                <!-- 图片预览（上传后显示） -->
+                <div id="imagePreview" class="hidden">
+                    <img id="previewImg" class="max-h-64 mx-auto rounded-lg shadow-lg" alt="预览图片">
+                    <button class="mt-4 text-sm text-red-600 hover:text-red-700" onclick="removeImage()">
+                        <i class="fas fa-times mr-1"></i>更换图片
+                    </button>
+                </div>
+            </div>
+
+            <!-- 开始处理按钮 -->
+            <button id="removeBtn" class="mt-6 w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled onclick="startRemoval()">
+                <i class="fas fa-eraser mr-2"></i>去除水印
+            </button>
+
+            <!-- 示例效果展示 -->
+            <div class="mt-8 grid grid-cols-2 gap-4">
+                <div class="text-center">
+                    <p class="text-sm text-gray-600 mb-2">处理前</p>
+                    <div class="bg-gray-100 rounded-lg p-4 relative overflow-hidden">
+                        <img src="https://via.placeholder.com/300x200/f3f4f6/9ca3af?text=原图" alt="示例原图" class="w-full rounded">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="text-red-500 font-bold text-xl transform rotate-45 opacity-50">WATERMARK</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="text-sm text-gray-600 mb-2">处理后</p>
+                    <div class="bg-gray-100 rounded-lg p-4">
+                        <img src="https://via.placeholder.com/300x200/f3f4f6/9ca3af?text=处理后" alt="示例结果" class="w-full rounded">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 处理中状态 -->
+        <div class="bg-white rounded-2xl shadow-sm p-8 hidden" id="processingSection">
+            <div class="text-center">
+                <div class="relative inline-block mb-6">
+                    <img id="processingImg" class="max-h-64 rounded-lg opacity-50" alt="处理中">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-20 h-20 bg-purple-600 bg-opacity-90 rounded-full flex items-center justify-center processing-animation">
+                            <i class="fas fa-magic text-white text-3xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">AI正在处理...</h3>
+                <p class="text-gray-600 mb-4">正在识别并去除水印，请稍候</p>
+                
+                <!-- 处理步骤 -->
+                <div class="flex items-center justify-center space-x-8 text-sm">
+                    <div class="flex items-center" id="step1">
+                        <i class="fas fa-search text-purple-600 mr-2"></i>
+                        <span class="text-gray-700">识别水印</span>
+                    </div>
+                    <div class="flex items-center text-gray-400" id="step2">
+                        <i class="fas fa-eraser mr-2"></i>
+                        <span>去除水印</span>
+                    </div>
+                    <div class="flex items-center text-gray-400" id="step3">
+                        <i class="fas fa-paint-brush mr-2"></i>
+                        <span>修复背景</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结果展示 -->
+        <div class="bg-white rounded-2xl shadow-sm p-8 hidden" id="resultSection">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold text-gray-900">
+                    <i class="fas fa-check-circle text-green-500 mr-2"></i>去水印完成！
+                </h3>
+                <button class="text-gray-500 hover:text-gray-700" onclick="resetRemoval()">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+
+            <!-- 前后对比 -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm font-medium text-gray-700">效果对比</span>
+                    <div class="flex items-center space-x-4 text-sm">
+                        <button class="text-purple-600 hover:text-purple-700" onclick="showBefore()">
+                            <i class="fas fa-arrow-left mr-1"></i>原图
+                        </button>
+                        <button class="text-purple-600 hover:text-purple-700" onclick="showAfter()">
+                            处理后<i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 图片对比容器 -->
+                <div class="relative bg-gray-100 rounded-xl overflow-hidden" style="height: 400px;">
+                    <img id="resultImg" class="w-full h-full object-contain" alt="处理结果">
+                    <div class="absolute top-4 left-4 bg-black bg-opacity-50 text-white px-3 py-1 rounded text-sm" id="imageLabel">
+                        处理后
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下载按钮 -->
+            <button class="w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                <i class="fas fa-download mr-2"></i>下载无水印图片
+            </button>
+
+            <!-- 处理更多 -->
+            <div class="mt-4 text-center">
+                <button class="text-purple-600 hover:text-purple-700 font-medium" onclick="processAnother()">
+                    处理另一张图片
+                </button>
+            </div>
+        </div>
+
+        <!-- 升级提示 -->
+        <div class="mt-8 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-6 hidden" id="upgradePrompt">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-1">需要处理更多图片？</h4>
+                    <p class="text-sm text-gray-600">升级专业版，享受无限次去水印 · 批量处理 · 4K高清支持</p>
+                </div>
+                <button class="bg-purple-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-purple-700">
+                    立即升级
+                </button>
+            </div>
+        </div>
+
+        <!-- 底部说明 -->
+        <div class="mt-12 text-center text-sm text-gray-500">
+            <p>智能识别各类水印 · AI修复背景 · 效果自然无痕</p>
+            <p class="mt-2">
+                <a href="features.html#watermark" class="text-purple-600 hover:text-purple-700">了解更多功能</a>
+                <span class="mx-2">·</span>
+                <a href="#" class="text-purple-600 hover:text-purple-700">使用教程</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        // 文件上传处理
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const removeBtn = document.getElementById('removeBtn');
+        let quotaCount = 10;
+        let uploadedImage = null;
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragging');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragging');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragging');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            // 检查文件类型
+            if (!file.type.startsWith('image/')) {
+                showError('请上传图片文件');
+                return;
+            }
+
+            // 检查文件大小
+            if (file.size > 10 * 1024 * 1024) {
+                showError('图片大小不能超过10MB，升级专业版支持更大文件');
+                return;
+            }
+
+            // 预览图片
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadedImage = e.target.result;
+                document.getElementById('uploadPrompt').classList.add('hidden');
+                document.getElementById('imagePreview').classList.remove('hidden');
+                document.getElementById('previewImg').src = uploadedImage;
+                removeBtn.disabled = false;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage() {
+            document.getElementById('uploadPrompt').classList.remove('hidden');
+            document.getElementById('imagePreview').classList.add('hidden');
+            removeBtn.disabled = true;
+            fileInput.value = '';
+            uploadedImage = null;
+        }
+
+        function startRemoval() {
+            if (quotaCount <= 0) {
+                document.getElementById('upgradePrompt').classList.remove('hidden');
+                return;
+            }
+
+            // 切换到处理状态
+            document.getElementById('uploadSection').classList.add('hidden');
+            document.getElementById('processingSection').classList.remove('hidden');
+            document.getElementById('processingImg').src = uploadedImage;
+
+            // 模拟处理步骤
+            setTimeout(() => {
+                document.getElementById('step1').classList.add('text-green-600');
+                document.getElementById('step2').classList.remove('text-gray-400');
+                document.getElementById('step2').classList.add('text-purple-600');
+            }, 1000);
+
+            setTimeout(() => {
+                document.getElementById('step2').classList.remove('text-purple-600');
+                document.getElementById('step2').classList.add('text-green-600');
+                document.getElementById('step3').classList.remove('text-gray-400');
+                document.getElementById('step3').classList.add('text-purple-600');
+            }, 2500);
+
+            setTimeout(() => {
+                document.getElementById('step3').classList.remove('text-purple-600');
+                document.getElementById('step3').classList.add('text-green-600');
+                showResult();
+            }, 4000);
+        }
+
+        function showResult() {
+            // 更新剩余次数
+            quotaCount--;
+            document.getElementById('quotaCount').textContent = quotaCount + '次';
+
+            // 切换到结果状态
+            document.getElementById('processingSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('resultImg').src = uploadedImage;
+
+            // 如果额度即将用完，显示升级提示
+            if (quotaCount <= 2) {
+                setTimeout(() => {
+                    document.getElementById('upgradePrompt').classList.remove('hidden');
+                }, 2000);
+            }
+        }
+
+        function showBefore() {
+            document.getElementById('resultImg').style.filter = 'brightness(0.8)';
+            document.getElementById('imageLabel').textContent = '原图（模拟）';
+        }
+
+        function showAfter() {
+            document.getElementById('resultImg').style.filter = 'none';
+            document.getElementById('imageLabel').textContent = '处理后';
+        }
+
+        function resetRemoval() {
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('uploadSection').classList.remove('hidden');
+            
+            // 重置处理步骤状态
+            document.getElementById('step1').classList.remove('text-green-600');
+            document.getElementById('step2').classList.remove('text-green-600');
+            document.getElementById('step2').classList.add('text-gray-400');
+            document.getElementById('step3').classList.remove('text-green-600');
+            document.getElementById('step3').classList.add('text-gray-400');
+            
+            removeImage();
+        }
+
+        function processAnother() {
+            resetRemoval();
+        }
+    </script>
+</body>
+</html>

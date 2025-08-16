@@ -1,0 +1,83 @@
+{
+  "name": "zhiying-ai-v3",
+  "version": "3.0.0",
+  "description": "智影AI助手 V3.0 - 永久免费的AI图像处理器",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "lint:fix": "next lint --fix",
+    "type-check": "tsc --noEmit",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "prepare": "husky install",
+    "test:hf-permissions": "node scripts/test-huggingface-permissions.js"
+  },
+  "dependencies": {
+    "@google-cloud/translate": "^9.2.0",
+    "@heroicons/react": "^2.2.0",
+    "@supabase/auth-helpers-nextjs": "^0.8.7",
+    "@supabase/supabase-js": "^2.53.0",
+    "@types/uuid": "^10.0.0",
+    "alipay-sdk": "^4.14.0",
+    "axios": "^1.11.0",
+    "canvas": "^2.11.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "crypto-js": "^4.2.0",
+    "docx": "^9.5.1",
+    "dotenv": "^17.2.1",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.1",
+    "mammoth": "^1.10.0",
+    "next": "^14.2.12",
+    "next-themes": "^0.4.6",
+    "node-rsa": "^1.1.1",
+    "pdf-lib": "^1.17.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-dropzone": "^14.3.8",
+    "sharp": "^0.34.3",
+    "tailwind-merge": "^2.6.0",
+    "tailwindcss-animate": "^1.0.7",
+    "tesseract.js": "^6.0.1",
+    "uuid": "^11.1.0",
+    "zod": "^4.0.15",
+    "zustand": "^4.5.7"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.4",
+    "@testing-library/react": "^13.4.0",
+    "@types/crypto-js": "^4.2.2",
+    "@types/node": "^20.19.9",
+    "@types/node-rsa": "^1.1.4",
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "13.5.6",
+    "husky": "^8.0.3",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "lint-staged": "^15.5.2",
+    "postcss": "^8.5.6",
+    "prettier": "^3.6.2",
+    "prettier-plugin-tailwindcss": "^0.5.14",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.9.2"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css}": [
+      "prettier --write"
+    ]
+  }
+}

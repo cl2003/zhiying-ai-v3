@@ -1,0 +1,475 @@
+{
+  "common": {
+    "appName": "智影AIアシスタント",
+    "tagline": "永久無料・ログイン不要のAI画像処理ツール",
+    "philosophy": "シンプル・便利・高速・高品質",
+    "free": "無料",
+    "freeBadge": "永久無料 · ログイン不要",
+    "start": "今すぐ使う",
+    "learnMore": "詳しく見る",
+    "uploadFile": "ファイルをアップロード",
+    "download": "ダウンロード",
+    "processing": "処理中...",
+    "complete": "完了",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "save": "保存",
+    "delete": "削除",
+    "edit": "編集",
+    "view": "表示",
+    "share": "共有",
+    "help": "ヘルプ",
+    "settings": "設定",
+    "language": "言語",
+    "quota": "利用枠",
+    "quotaRemaining": "本日の残り",
+    "times": "回",
+    "unlimited": "無制限",
+    "upgrade": "アップグレード",
+    "professional": "プロフェッショナル",
+    "enterprise": "エンタープライズ"
+  },
+  "navigation": {
+    "home": "ホーム",
+    "features": "機能",
+    "pricing": "料金プラン",
+    "howToUse": "使い方",
+    "about": "私たちについて",
+    "contact": "お問い合わせ",
+    "login": "ログイン",
+    "register": "新規登録",
+    "dashboard": "ダッシュボード"
+  },
+  "home": {
+    "title": "AI画像処理、永久無料",
+    "subtitle": "登録不要、すぐに使える、10秒で完了",
+    "features": {
+      "free": "永久無料",
+      "noLogin": "ログイン不要",
+      "quality": "プロ品質"
+    },
+    "fourFeatures": {
+      "translate": {
+        "title": "AIスマート翻訳",
+        "description": "150以上の言語に対応\n元の書式を完璧に保持",
+        "button": "今すぐ使う"
+      },
+      "watermark": {
+        "title": "AI透かし除去",
+        "description": "あらゆる透かしを検出\nAIが背景を自然に修復",
+        "button": "今すぐ使う"
+      },
+      "textEdit": {
+        "title": "AIテキスト編集",
+        "description": "画像内のテキストを精密認識\nフォントを自動マッチング",
+        "button": "今すぐ使う"
+      },
+      "imageProcess": {
+        "title": "AI画像処理",
+        "description": "スマート美顔・背景除去\nプロ級の画像編集",
+        "button": "今すぐ使う"
+      }
+    },
+    "stats": {
+      "activeUsers": "アクティブユーザー",
+      "todayProcessed": "本日の処理数",
+      "avgTime": "平均処理時間",
+      "satisfaction": "満足度",
+      "seconds": "秒"
+    },
+    "steps": {
+      "title": "簡単3ステップ",
+      "step1": {
+        "number": "1",
+        "title": "機能を選択",
+        "description": "使いたい機能をクリック"
+      },
+      "step2": {
+        "number": "2",
+        "title": "ファイルをアップロード",
+        "description": "ドラッグまたはクリック"
+      },
+      "step3": {
+        "number": "3",
+        "title": "結果をダウンロード",
+        "description": "AI処理完了"
+      }
+    },
+    "footer": {
+      "description": "永久無料のAI画像処理ツール",
+      "links": {
+        "about": "会社概要",
+        "terms": "利用規約",
+        "privacy": "プライバシーポリシー",
+        "contact": "お問い合わせ"
+      },
+      "copyright": "© 2025 智影AIアシスタント. All rights reserved."
+    }
+  },
+  "features": {
+    "title": "パワフルなAI機能、シンプルな使用体験",
+    "subtitle": "画像処理のすべてのニーズをカバーする4つのコア機能",
+    "highlights": {
+      "fast": "平均処理時間 10秒",
+      "secure": "データ暗号化保護",
+      "languages": "150以上の言語対応"
+    },
+    "translate": {
+      "title": "AIスマート翻訳",
+      "subtitle": "公式文書に最適化されたインテリジェント翻訳エンジン",
+      "features": {
+        "languages": {
+          "title": "150以上の言語対応",
+          "description": "世界中の主要言語をカバー"
+        },
+        "format": {
+          "title": "完璧な書式保持",
+          "description": "元の書式を1:1で再現"
+        },
+        "accuracy": {
+          "title": "専門用語の正確性",
+          "description": "各国公式翻訳データベース内蔵"
+        },
+        "batch": {
+          "title": "バッチ処理",
+          "description": "複数ファイルを同時翻訳"
+        }
+      },
+      "supportedDocs": {
+        "title": "対応書類",
+        "license": "運転免許証",
+        "passport": "パスポート",
+        "transcript": "成績証明書",
+        "certificate": "各種証明書",
+        "more": "その他の公式文書..."
+      },
+      "useCases": {
+        "title": "使用シーン",
+        "case1": "運転免許証・パスポートの翻訳",
+        "case2": "成績証明書・学位証明書の翻訳",
+        "case3": "契約書・ビジネス文書の翻訳",
+        "case4": "医療報告書・処方箋の翻訳"
+      },
+      "tip": "AIが文書タイプを自動識別し、専門用語データベースを使用"
+    },
+    "comparison": {
+      "title": "機能比較",
+      "features": {
+        "dailyQuota": "1日の処理回数",
+        "fileSize": "最大ファイルサイズ",
+        "batchProcess": "バッチ処理",
+        "speed": "処理速度",
+        "quality": "出力品質",
+        "storage": "クラウドストレージ",
+        "api": "API アクセス",
+        "support": "技術サポート"
+      },
+      "free": {
+        "title": "無料プラン",
+        "subtitle": "永久無料",
+        "dailyQuota": "10回/日",
+        "fileSize": "10MB",
+        "batchProcess": "最大3ファイル",
+        "speed": "標準速度",
+        "quality": "高品質",
+        "storage": "7日間",
+        "api": false,
+        "support": "コミュニティサポート"
+      },
+      "pro": {
+        "title": "プロフェッショナル",
+        "price": "¥500/月",
+        "dailyQuota": "無制限",
+        "fileSize": "50MB",
+        "batchProcess": "最大20ファイル",
+        "speed": "優先処理",
+        "quality": "超高品質",
+        "storage": "永久保存",
+        "api": true,
+        "support": "24時間専用サポート"
+      },
+      "upgradeButton": "プロ版にアップグレード"
+    },
+    "faq": {
+      "title": "よくある質問",
+      "q1": {
+        "question": "本当に永久無料ですか？",
+        "answer": "はい！基本機能は永久無料で、登録も不要です。毎日10回の無料利用枠があり、日常的な使用には十分です。より多くの回数や高度な機能が必要な場合は、プロ版へのアップグレードをご検討ください。"
+      },
+      "q2": {
+        "question": "処理したファイルはどのくらい保存されますか？",
+        "answer": "無料ユーザーのファイルはクラウドに7日間保存され、いつでもダウンロードできます。プロユーザーは永久クラウドストレージを利用でき、すべての処理記録が保存されます。"
+      },
+      "q3": {
+        "question": "どのファイル形式に対応していますか？",
+        "answer": "主要な画像形式（JPG、PNG、GIF、BMP、WEBP）と文書形式（PDF、DOC、DOCX）に対応しています。機能により対応形式が異なる場合があります。"
+      },
+      "q4": {
+        "question": "私のデータは安全ですか？",
+        "answer": "絶対に安全です！銀行レベルの暗号化技術でデータを保護しています。すべてのファイル転送はHTTPSで暗号化され、処理後はサーバーキャッシュが自動的にクリアされます。"
+      }
+    },
+    "cta": {
+      "title": "AIの魔法を体験する準備はできましたか？",
+      "subtitle": "登録不要、今すぐ最初のAI画像処理を始めましょう",
+      "startButton": "無料で始める",
+      "tutorialButton": "チュートリアルを見る"
+    }
+  },
+  "translate": {
+    "pageTitle": "AIスマート翻訳 - 智影AIアシスタント",
+    "steps": {
+      "upload": "ファイルアップロード",
+      "translate": "AI翻訳",
+      "download": "結果ダウンロード"
+    },
+    "upload": {
+      "dragText": "ここにファイルをドラッグ",
+      "clickText": "またはクリックして選択",
+      "supportText": "PDF、JPG、PNG、DOC、DOCX形式、最大10MBまで対応",
+      "changeFile": "ファイルを変更"
+    },
+    "languages": {
+      "source": "元の言語",
+      "target": "翻訳先言語",
+      "auto": "自動検出",
+      "chinese": "中国語",
+      "english": "英語",
+      "japanese": "日本語",
+      "korean": "韓国語",
+      "french": "フランス語",
+      "german": "ドイツ語",
+      "spanish": "スペイン語"
+    },
+    "processing": {
+      "title": "翻訳中...",
+      "subtitle": "AIが文書を処理しています。お待ちください",
+      "timeRemaining": "残り時間",
+      "seconds": "秒"
+    },
+    "result": {
+      "title": "翻訳完了！",
+      "preview": "翻訳プレビュー",
+      "viewDetails": "詳細を見る",
+      "original": "原文",
+      "translated": "翻訳",
+      "downloadButton": "翻訳ファイルをダウンロード",
+      "satisfaction": {
+        "title": "翻訳の品質はいかがでしたか？",
+        "good": "満足",
+        "bad": "不満足"
+      }
+    },
+    "upgrade": {
+      "title": "もっと使いたい？プロ版へアップグレード",
+      "features": "無制限利用 · 50MBファイル · バッチ翻訳 · 優先処理",
+      "price": "¥500/月"
+    },
+    "footer": {
+      "features": "150以上の言語対応 · 書式保持 · プロ級の正確性",
+      "learnMore": "詳細を見る",
+      "faq": "よくある質問"
+    }
+  },
+  "errors": {
+    "fileTooBig": "ファイルサイズは10MBまでです。プロ版では50MBまで対応",
+    "unsupportedFormat": "対応していないファイル形式です",
+    "uploadFailed": "アップロード失敗。もう一度お試しください",
+    "processingFailed": "処理失敗。もう一度お試しください",
+    "networkError": "ネットワークエラー。接続を確認してください",
+    "quotaExceeded": "本日の利用枠を使い切りました",
+    "serverError": "サーバーエラー。しばらくしてからお試しください"
+  },
+  "watermark": {
+    "pageTitle": "AI透かし除去 - 智影AIアシスタント",
+    "description": "AIが自動で透かしを認識し、背景を自然に修復します",
+    "viewExample": "例を見る",
+    "removeButton": "透かしを除去",
+    "upload": {
+      "dragText": "画像をここにドラッグ",
+      "clickText": "またはクリックして選択",
+      "supportText": "JPG、PNG、WEBP形式に対応、最大10MB",
+      "changeImage": "画像を変更"
+    },
+    "example": {
+      "before": "処理前",
+      "after": "処理後",
+      "originalAlt": "元画像の例",
+      "resultAlt": "結果の例"
+    },
+    "processing": {
+      "title": "AI処理中...",
+      "subtitle": "透かしを検出・除去しています、お待ちください",
+      "step1": "透かし検出",
+      "step2": "透かし除去",
+      "step3": "背景修復"
+    },
+    "result": {
+      "title": "透かし除去完了！",
+      "comparison": "効果比較",
+      "original": "元画像",
+      "processed": "処理後",
+      "originalSimulated": "元画像（シミュレーション）",
+      "downloadButton": "透かしなし画像をダウンロード",
+      "processAnother": "別の画像を処理"
+    },
+    "upgrade": {
+      "title": "もっと多くの画像を処理したいですか？",
+      "features": "プロ版にアップグレードで無制限の透かし除去・バッチ処理・4K HD対応"
+    },
+    "footer": {
+      "features": "あらゆる透かしを自動検出・AI背景修復・自然な仕上がり",
+      "learnMore": "詳細を見る",
+      "tutorial": "チュートリアル"
+    }
+  },
+  "textEdit": {
+    "pageTitle": "AIテキスト編集 - 智影AIアシスタント",
+    "description": "画像内のテキストを直接編集、AIが自動でフォントをマッチング、自然な仕上がり",
+    "tips": "使用のコツ",
+    "detectButton": "テキスト認識",
+    "upload": {
+      "dragText": "画像をここにドラッグ",
+      "clickText": "またはクリックして画像を選択",
+      "supportText": "スクリーンショット、ポスター、証明書などのテキスト付き画像に対応",
+      "changeImage": "画像を変更"
+    },
+    "useCases": {
+      "chat": "チャット画面",
+      "poster": "ポスター文字",
+      "document": "証明書情報"
+    },
+    "detecting": {
+      "title": "テキストを認識中...",
+      "subtitle": "AIが画像内のテキストコンテンツを分析しています"
+    },
+    "edit": {
+      "detected": "認識済み",
+      "textItems": "個のテキスト",
+      "instruction": "下のハイライトされたテキストをクリックして編集",
+      "originalText": "元のテキスト：",
+      "newTextPlaceholder": "新しいテキストを入力",
+      "applyButton": "変更を適用",
+      "sampleText1": "私たちのサービスへようこそ",
+      "sampleText2": "簡単に使用・編集可能",
+      "sampleText3": "AIが自動でフォントマッチング",
+      "sampleText4": "自然でリアルな仕上がり",
+      "sampleText5": "クリックしてテキスト修正"
+    },
+    "processing": {
+      "title": "処理中...",
+      "subtitle": "AIがテキストを置換し効果を最適化しています"
+    },
+    "result": {
+      "title": "テキスト編集完了！",
+      "downloadButton": "編集済み画像をダウンロード",
+      "continueEdit": "編集を続ける"
+    },
+    "upgrade": {
+      "title": "より強力な編集機能が必要ですか？",
+      "features": "プロ版では一括置換・高度フォント効果・PSDエクスポートに対応",
+      "button": "プロ版について"
+    },
+    "footer": {
+      "features": "精密なテキスト認識・自動フォントマッチング・自然でリアルな仕上がり",
+      "learnMore": "機能詳細",
+      "tutorial": "動画チュートリアル"
+    }
+  },
+  "aiEdit": {
+    "pageTitle": "AI画像処理 - 智影AIアシスタント",
+    "selectFeature": "処理機能を選択",
+    "processButton": "処理開始",
+    "features": {
+      "beautify": {
+        "title": "ワンクリック美化",
+        "description": "自然なポートレート補正"
+      },
+      "background": {
+        "title": "スマート背景除去",
+        "description": "背景を変更"
+      },
+      "enhance": {
+        "title": "画質向上",
+        "description": "鮮明度を向上"
+      },
+      "style": {
+        "title": "スタイル変換",
+        "description": "アート効果"
+      }
+    },
+    "upload": {
+      "dragText": "画像をここにドラッグ",
+      "clickText": "またはクリックして画像を選択",
+      "supportText": "JPG、PNG、WEBP形式に対応、最大10MB",
+      "changeImage": "画像を変更"
+    },
+    "options": {
+      "beautify": {
+        "intensity": "美化強度",
+        "natural": "ナチュラル",
+        "fresh": "フレッシュ",
+        "professional": "プロフェッショナル"
+      },
+      "background": {
+        "selectNew": "新しい背景を選択",
+        "transparent": "透明"
+      },
+      "enhance": {
+        "selectScale": "拡大倍率を選択",
+        "2x": "2倍",
+        "4x": "4倍",
+        "8x": "8倍",
+        "proOnly": "（プロ版のみ）"
+      },
+      "style": {
+        "selectStyle": "アートスタイルを選択",
+        "oilPainting": "油絵",
+        "sketch": "スケッチ",
+        "watercolor": "水彩画"
+      }
+    },
+    "processing": {
+      "title": "AI処理中...",
+      "beautify": "美化効果を適用中",
+      "background": "スマート背景除去中",
+      "enhance": "画質向上中",
+      "style": "スタイル変換中"
+    },
+    "result": {
+      "title": "処理完了！",
+      "viewOriginal": "元画像を表示",
+      "viewEffect": "効果を表示",
+      "downloadButton": "画像をダウンロード",
+      "shareButton": "共有",
+      "processAnother": "別の画像を処理"
+    },
+    "upgrade": {
+      "title": "より多くのプロ機能を解禁",
+      "features": "8倍超解像度 · バッチ処理 · 高度フィルター · RAW形式対応",
+      "button": "プロ版にアップグレード"
+    },
+    "footer": {
+      "features": "AIスマート美化 · プロ背景除去 · 画質向上 · スタイル変換",
+      "learnMore": "より多くの機能を学ぶ",
+      "tips": "使用のコツ"
+    },
+    "errors": {
+      "selectFeature": "処理機能を選択してください"
+    }
+  },
+  "pricing": {
+    "title": "プランを選択",
+    "monthly": "月払い",
+    "yearly": "年払い",
+    "save": "お得",
+    "mostPopular": "一番人気",
+    "currentPlan": "現在のプラン",
+    "choosePlan": "プランを選択",
+    "contactSales": "営業担当に連絡",
+    "features": {
+      "included": "含まれる機能",
+      "everything": "すべての機能に加えて："
+    }
+  }
+}

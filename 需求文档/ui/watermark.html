@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智影AI助手 - AI去水印</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); }
+        .gradient-text { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-effect { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        .upload-area { 
+            border: 2px dashed #E5E7EB; 
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover { 
+            border-color: #8B5CF6; 
+            background-color: #F3F4F6;
+        }
+        .upload-area.dragging {
+            border-color: #8B5CF6;
+            background-color: #F5F3FF;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pulse { animation: pulse 2s ease-in-out infinite; }
+        .marker-area {
+            position: absolute;
+            border: 2px solid #EF4444;
+            background: rgba(239, 68, 68, 0.1);
+            cursor: move;
+        }
+        .marker-handle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #EF4444;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="home.html" class="flex items-center">
+                        <i class="fas fa-magic gradient-text text-2xl mr-2"></i>
+                        <span class="text-xl font-bold gradient-text">智影AI助手</span>
+                    </a>
+                    <div class="hidden md:flex items-center ml-10 space-x-1">
+                        <a href="translate.html" class="text-gray-600 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium">
+                            <i class="fas fa-language mr-2"></i>AI翻译
+                        </a>
+                        <a href="watermark.html" class="bg-purple-50 text-purple-600 px-4 py-2 rounded-lg text-sm font-medium">
+                            <i class="fas fa-eraser mr-2"></i>去水印
+                        </a>
+                        <a href="text-edit.html" class="text-gray-600 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium">
+                            <i class="fas fa-edit mr-2"></i>文字编辑
+                        </a>
+                        <a href="ai-edit.html" class="text-gray-600 hover:text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium">
+                            <i class="fas fa-wand-magic-sparkles mr-2"></i>AI P图
+                        </a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-indigo-600">
+                        <i class="fas fa-bell text-xl"></i>
+                    </button>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop" 
+                             alt="用户头像" class="w-10 h-10 rounded-full cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 页面标题 -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">AI去水印</h1>
+                <p class="text-gray-600">智能识别各类水印，AI修复背景，效果自然无痕</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 左侧：上传和编辑区域 -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- 图片上传/编辑区域 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">上传图片</h3>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                                    <i class="fas fa-undo mr-1"></i>撤销
+                                </button>
+                                <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                                    <i class="fas fa-redo mr-1"></i>重做
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 上传区域 -->
+                        <div id="uploadSection" class="upload-area rounded-xl p-16 text-center cursor-pointer">
+                            <i class="fas fa-image text-6xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-700 font-medium mb-2">拖拽图片到此处或点击上传</p>
+                            <p class="text-sm text-gray-500">支持 JPG、PNG、WEBP 格式，最大 20MB</p>
+                            <button class="mt-4 px-6 py-2 bg-purple-100 text-purple-600 rounded-lg font-medium hover:bg-purple-200 transition-colors">
+                                选择图片
+                            </button>
+                            <input type="file" class="hidden" id="fileInput" accept="image/*">
+                        </div>
+
+                        <!-- 图片编辑区域（上传后显示） -->
+                        <div id="editSection" class="hidden">
+                            <div class="relative rounded-xl overflow-hidden">
+                                <img id="uploadedImage" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&h=600&fit=crop" 
+                                     alt="上传的图片" class="w-full">
+                                <!-- 水印标记示例 -->
+                                <div class="marker-area" style="top: 20%; left: 60%; width: 150px; height: 50px;">
+                                    <div class="marker-handle" style="top: -5px; left: -5px;"></div>
+                                    <div class="marker-handle" style="top: -5px; right: -5px;"></div>
+                                    <div class="marker-handle" style="bottom: -5px; left: -5px;"></div>
+                                    <div class="marker-handle" style="bottom: -5px; right: -5px;"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- 工具栏 -->
+                            <div class="mt-4 flex items-center justify-between">
+                                <div class="flex space-x-2">
+                                    <button class="px-4 py-2 bg-purple-100 text-purple-600 rounded-lg font-medium text-sm hover:bg-purple-200 transition-colors">
+                                        <i class="fas fa-magic mr-1"></i>智能识别
+                                    </button>
+                                    <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-medium text-sm hover:bg-gray-200 transition-colors">
+                                        <i class="fas fa-draw-polygon mr-1"></i>手动标记
+                                    </button>
+                                    <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-medium text-sm hover:bg-gray-200 transition-colors">
+                                        <i class="fas fa-eraser mr-1"></i>清除标记
+                                    </button>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <button class="text-gray-500 hover:text-gray-700">
+                                        <i class="fas fa-search-minus text-lg"></i>
+                                    </button>
+                                    <span class="text-sm text-gray-600">100%</span>
+                                    <button class="text-gray-500 hover:text-gray-700">
+                                        <i class="fas fa-search-plus text-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 处理设置 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">处理设置</h3>
+                        
+                        <!-- 处理模式 -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-3">处理模式</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="mode-btn p-4 rounded-lg border-2 border-purple-500 bg-purple-50 text-center transition-all">
+                                    <i class="fas fa-magic text-2xl text-purple-600 mb-2"></i>
+                                    <p class="font-medium text-gray-900">智能模式</p>
+                                    <p class="text-xs text-gray-600 mt-1">AI自动识别并去除</p>
+                                </button>
+                                <button class="mode-btn p-4 rounded-lg border border-gray-300 text-center hover:border-purple-500 transition-all">
+                                    <i class="fas fa-hand-pointer text-2xl text-gray-600 mb-2"></i>
+                                    <p class="font-medium text-gray-900">手动模式</p>
+                                    <p class="text-xs text-gray-600 mt-1">精确选择去除区域</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 高级选项 -->
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">修复强度</label>
+                                <div class="flex items-center space-x-4">
+                                    <input type="range" min="0" max="100" value="80" class="flex-1">
+                                    <span class="text-sm text-gray-600 w-12 text-right">80%</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">边缘平滑</label>
+                                <div class="flex items-center space-x-4">
+                                    <input type="range" min="0" max="100" value="60" class="flex-1">
+                                    <span class="text-sm text-gray-600 w-12 text-right">60%</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="w-4 h-4 text-purple-600 rounded focus:ring-purple-500">
+                                    <span class="ml-2 text-gray-700">保留原图质量</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="w-4 h-4 text-purple-600 rounded focus:ring-purple-500">
+                                    <span class="ml-2 text-gray-700">智能纹理填充</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 开始处理按钮 -->
+                    <button id="startProcess" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-xl font-medium text-lg hover-scale shadow-xl">
+                        <i class="fas fa-eraser mr-2"></i>开始去水印
+                    </button>
+                </div>
+
+                <!-- 右侧：快捷工具和历史记录 -->
+                <div class="space-y-6">
+                    <!-- 快捷工具 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-toolbox text-purple-600 mr-2"></i>快捷工具
+                        </h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button class="p-3 rounded-lg bg-gray-50 hover:bg-purple-50 hover:text-purple-600 transition-all group">
+                                <i class="fas fa-wand-magic-sparkles text-xl mb-2 text-gray-600 group-hover:text-purple-600"></i>
+                                <p class="text-sm font-medium">一键去水印</p>
+                            </button>
+                            <button class="p-3 rounded-lg bg-gray-50 hover:bg-purple-50 hover:text-purple-600 transition-all group">
+                                <i class="fas fa-layer-group text-xl mb-2 text-gray-600 group-hover:text-purple-600"></i>
+                                <p class="text-sm font-medium">批量处理</p>
+                            </button>
+                            <button class="p-3 rounded-lg bg-gray-50 hover:bg-purple-50 hover:text-purple-600 transition-all group">
+                                <i class="fas fa-font text-xl mb-2 text-gray-600 group-hover:text-purple-600"></i>
+                                <p class="text-sm font-medium">文字水印</p>
+                            </button>
+                            <button class="p-3 rounded-lg bg-gray-50 hover:bg-purple-50 hover:text-purple-600 transition-all group">
+                                <i class="fas fa-shapes text-xl mb-2 text-gray-600 group-hover:text-purple-600"></i>
+                                <p class="text-sm font-medium">Logo水印</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 示例效果 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-images text-purple-600 mr-2"></i>处理效果示例
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="relative group cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1579353977828-2a4eab540b9a?w=300&h=200&fit=crop" 
+                                     alt="示例1" class="w-full rounded-lg">
+                                <div class="absolute inset-0 bg-black bg-opacity-50 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <p class="text-white font-medium">查看详情</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="relative group cursor-pointer">
+                                    <img src="https://images.unsplash.com/photo-1569163139394-de4798d9c28c?w=150&h=100&fit=crop" 
+                                         alt="示例2" class="w-full rounded-lg">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg">
+                                        <p class="absolute bottom-1 left-2 text-white text-xs">文字水印</p>
+                                    </div>
+                                </div>
+                                <div class="relative group cursor-pointer">
+                                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=150&h=100&fit=crop" 
+                                         alt="示例3" class="w-full rounded-lg">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg">
+                                        <p class="absolute bottom-1 left-2 text-white text-xs">Logo水印</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 使用技巧 -->
+                    <div class="bg-purple-50 rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-3">
+                            <i class="fas fa-lightbulb text-purple-600 mr-2"></i>使用技巧
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-purple-500 mr-2 mt-0.5"></i>
+                                <span>复杂水印建议使用手动标记配合智能修复</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-purple-500 mr-2 mt-0.5"></i>
+                                <span>处理前先调整图片对比度可提高识别准确率</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-purple-500 mr-2 mt-0.5"></i>
+                                <span>批量处理相似水印可节省大量时间</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 处理历史 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-clock text-purple-600 mr-2"></i>处理历史
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <div class="flex items-center">
+                                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=50&h=50&fit=crop" 
+                                         alt="缩略图" class="w-12 h-12 rounded-lg mr-3">
+                                    <div>
+                                        <p class="font-medium text-gray-900 text-sm">产品展示图.jpg</p>
+                                        <p class="text-xs text-gray-500">10分钟前</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-download text-gray-400 hover:text-purple-600"></i>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <div class="flex items-center">
+                                    <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=50&h=50&fit=crop" 
+                                         alt="缩略图" class="w-12 h-12 rounded-lg mr-3">
+                                    <div>
+                                        <p class="font-medium text-gray-900 text-sm">网站截图.png</p>
+                                        <p class="text-xs text-gray-500">1小时前</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-download text-gray-400 hover:text-purple-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 处理中模态框 -->
+    <div id="processingModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4">
+            <div class="text-center">
+                <div class="relative inline-block mb-6">
+                    <div class="w-24 h-24 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-eraser text-white text-3xl pulse"></i>
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 bg-white rounded-full p-2">
+                        <i class="fas fa-spinner fa-spin text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">正在去除水印...</h3>
+                <p class="text-gray-600 mb-6">AI正在智能识别并修复图片</p>
+                
+                <!-- 进度步骤 -->
+                <div class="space-y-3 text-left max-w-xs mx-auto">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-white text-sm">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="ml-3 text-gray-700">分析图片内容</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-white text-sm">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <span class="ml-3 text-gray-700 font-medium">识别水印区域</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white text-sm">
+                            3
+                        </div>
+                        <span class="ml-3 text-gray-400">智能修复背景</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果对比模态框 -->
+    <div id="resultModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="h-full flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+                <div class="flex items-center justify-between p-6 border-b">
+                    <h3 class="text-xl font-bold text-gray-900">处理结果</h3>
+                    <button onclick="closeResultModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="p-6">
+                    <!-- 对比滑块 -->
+                    <div class="relative rounded-xl overflow-hidden mb-6" style="height: 500px;">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&h=500&fit=crop" 
+                             alt="处理后" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 w-1/2 overflow-hidden border-r-2 border-white">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&h=500&fit=crop" 
+                                 alt="原图" class="absolute inset-0 w-full h-full object-cover" style="filter: brightness(0.8);">
+                            <div class="absolute top-4 left-4 bg-black/50 text-white px-3 py-1 rounded-lg text-sm">
+                                原图
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-black/50 text-white px-3 py-1 rounded-lg text-sm">
+                            处理后
+                        </div>
+                        <!-- 滑块控制 -->
+                        <div class="absolute inset-y-0 left-1/2 transform -translate-x-1/2 flex items-center">
+                            <div class="bg-white rounded-full p-2 shadow-lg cursor-ew-resize">
+                                <i class="fas fa-arrows-alt-h text-gray-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 操作按钮 -->
+                    <div class="flex justify-between items-center">
+                        <div class="flex space-x-3">
+                            <button class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                                <i class="fas fa-undo mr-2"></i>重新处理
+                            </button>
+                            <button class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                                <i class="fas fa-sliders-h mr-2"></i>微调效果
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="text-sm text-gray-600">
+                                <i class="fas fa-check-circle text-green-500 mr-1"></i>
+                                水印去除成功
+                            </div>
+                            <button onclick="window.location.href='result.html'" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-lg hover-scale">
+                                <i class="fas fa-download mr-2"></i>下载图片
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 显示编辑区域（演示用）
+        document.getElementById('uploadSection').style.display = 'none';
+        document.getElementById('editSection').classList.remove('hidden');
+
+        // 处理模式切换
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.mode-btn').forEach(b => {
+                    b.classList.remove('border-purple-500', 'bg-purple-50', 'border-2');
+                    b.classList.add('border-gray-300');
+                });
+                btn.classList.remove('border-gray-300');
+                btn.classList.add('border-purple-500', 'bg-purple-50', 'border-2');
+            });
+        });
+
+        // 开始处理
+        document.getElementById('startProcess').addEventListener('click', () => {
+            document.getElementById('processingModal').classList.remove('hidden');
+            
+            // 模拟处理过程
+            setTimeout(() => {
+                document.getElementById('processingModal').classList.add('hidden');
+                document.getElementById('resultModal').classList.remove('hidden');
+            }, 3000);
+        });
+
+        // 关闭结果模态框
+        function closeResultModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+
+        // 滑块范围输入美化
+        document.querySelectorAll('input[type="range"]').forEach(input => {
+            input.style.background = `linear-gradient(to right, #8B5CF6 0%, #8B5CF6 ${input.value}%, #E5E7EB ${input.value}%, #E5E7EB 100%)`;
+            
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                e.target.style.background = `linear-gradient(to right, #8B5CF6 0%, #8B5CF6 ${value}%, #E5E7EB ${value}%, #E5E7EB 100%)`;
+                e.target.nextElementSibling.textContent = value + '%';
+            });
+        });
+    </script>
+</body>
+</html>

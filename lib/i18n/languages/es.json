@@ -1,0 +1,177 @@
+{
+  "common": {
+    "appName": "Asistente AI Zhiying",
+    "tagline": "Procesador de Imágenes AI Gratis para Siempre",
+    "slogan": "Simple, Conveniente, Rápido, Alta Calidad",
+    "loading": "Cargando...",
+    "error": "Error",
+    "success": "Éxito",
+    "warning": "Advertencia",
+    "info": "Información",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "view": "Ver",
+    "download": "Descargar",
+    "upload": "Subir",
+    "retry": "Reintentar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "close": "Cerrar",
+    "open": "Abrir",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "navigation": {
+    "home": "Inicio",
+    "features": "Características",
+    "pricing": "Precios",
+    "about": "Acerca de",
+    "contact": "Contacto",
+    "login": "Iniciar Sesión",
+    "register": "Registrarse",
+    "logout": "Cerrar Sesión",
+    "dashboard": "Panel",
+    "profile": "Perfil"
+  },
+  "home": {
+    "title": "Procesamiento de Imágenes AI, Gratis para Siempre",
+    "subtitle": "Sin registro requerido, listo para usar, hecho en 10 segundos",
+    "features": {
+      "free": "Gratis para Siempre",
+      "noLogin": "Sin Registro Requerido",
+      "professional": "Calidad Profesional"
+    },
+    "stats": {
+      "activeUsers": "Usuarios Activos",
+      "todayProcessed": "Procesado Hoy",
+      "averageTime": "Tiempo Promedio de Procesamiento",
+      "satisfaction": "Tasa de Satisfacción"
+    },
+    "steps": {
+      "title": "3 Pasos Simples, Fácil de Completar",
+      "step1": {
+        "title": "Seleccionar Función",
+        "description": "Haz clic en la función que necesitas"
+      },
+      "step2": {
+        "title": "Subir Archivo",
+        "description": "Arrastra y suelta o haz clic para subir"
+      },
+      "step3": {
+        "title": "Descargar Resultado",
+        "description": "Procesamiento AI completado"
+      }
+    }
+  },
+  "features": {
+    "translate": {
+      "name": "Traducción Inteligente AI",
+      "description": "Soporte para más de 150 idiomas, preserva formato original",
+      "details": "Optimizado para certificados y documentos"
+    },
+    "watermark": {
+      "name": "Eliminación de Marca de Agua AI",
+      "description": "Detección inteligente de marcas de agua, reparación de fondo AI",
+      "details": "Efecto natural, procesamiento sin costuras"
+    },
+    "textEdit": {
+      "name": "Edición de Texto AI",
+      "description": "Reconocimiento preciso de texto, coincidencia inteligente de fuentes",
+      "details": "Soporte para edición de texto multiidioma"
+    },
+    "aiEdit": {
+      "name": "Procesamiento de Imágenes AI",
+      "description": "Belleza inteligente, eliminación de fondo, edición profesional",
+      "details": "Mejora con un clic, resultados increíbles"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar Sesión en la Cuenta",
+      "email": "Dirección de Correo",
+      "password": "Contraseña",
+      "submit": "Iniciar Sesión Ahora",
+      "forgotPassword": "¿Olvidaste tu contraseña?",
+      "noAccount": "¿No tienes una cuenta?",
+      "signUp": "Regístrate Ahora"
+    },
+    "register": {
+      "title": "Crear Cuenta",
+      "email": "Dirección de Correo",
+      "password": "Contraseña",
+      "confirmPassword": "Confirmar Contraseña",
+      "displayName": "Nombre para Mostrar",
+      "submit": "Registrarse Ahora",
+      "hasAccount": "¿Ya tienes una cuenta?",
+      "signIn": "Iniciar Sesión Ahora"
+    },
+    "errors": {
+      "invalidEmail": "Formato de correo inválido",
+      "passwordTooShort": "La contraseña debe tener al menos 8 caracteres",
+      "passwordMismatch": "Las contraseñas no coinciden",
+      "emailExists": "Este correo ya está registrado",
+      "invalidCredentials": "Correo o contraseña inválidos",
+      "networkError": "Falló la conexión de red, por favor intenta de nuevo"
+    }
+  },
+  "quota": {
+    "title": "Cuota de Uso",
+    "daily": "Cuota Diaria",
+    "used": "Usado",
+    "remaining": "Restante",
+    "unlimited": "Ilimitado",
+    "resetTime": "Tiempo de Reinicio",
+    "upgrade": "Actualizar para más cuota"
+  },
+  "pricing": {
+    "title": "Elige Tu Plan",
+    "subtitle": "Precios flexibles para satisfacer diferentes necesidades",
+    "free": {
+      "name": "Plan Gratuito",
+      "price": "€0",
+      "period": "/mes",
+      "features": [
+        "10 usos gratuitos por día",
+        "Características básicas",
+        "Velocidad de procesamiento estándar"
+      ]
+    },
+    "professional": {
+      "name": "Plan Profesional",
+      "price": "€12",
+      "period": "/mes",
+      "popular": "Más Popular",
+      "features": [
+        "500 usos por mes",
+        "Todas las características avanzadas",
+        "Procesamiento por lotes (10 archivos)",
+        "20GB almacenamiento en la nube",
+        "Soporte prioritario al cliente"
+      ]
+    }
+  },
+  "errors": {
+    "general": "Ocurrió un error desconocido",
+    "network": "Falló la conexión de red",
+    "fileTooBig": "El tamaño del archivo excede el límite",
+    "fileTypeNotSupported": "Tipo de archivo no soportado",
+    "quotaExceeded": "Cuota diaria excedida",
+    "processingFailed": "Procesamiento falló, por favor intenta de nuevo",
+    "unauthorized": "Acceso no autorizado",
+    "forbidden": "Permisos insuficientes"
+  },
+  "footer": {
+    "description": "Procesador de Imágenes AI Gratis para Siempre",
+    "links": {
+      "about": "Acerca de Nosotros",
+      "terms": "Términos de Servicio",
+      "privacy": "Política de Privacidad",
+      "contact": "Contáctanos"
+    },
+    "copyright": "© 2025 Asistente AI Zhiying. Todos los derechos reservados."
+  }
+}

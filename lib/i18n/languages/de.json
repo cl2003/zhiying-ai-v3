@@ -1,0 +1,68 @@
+{
+  "common": {
+    "appName": "Zhiying KI-Assistent",
+    "tagline": "Für Immer Kostenloser KI-Bildprozessor",
+    "slogan": "Einfach, Bequem, Schnell, Hohe Qualität",
+    "loading": "Laden...",
+    "error": "Fehler",
+    "success": "Erfolg",
+    "warning": "Warnung",
+    "info": "Information",
+    "confirm": "Bestätigen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "view": "Ansehen",
+    "download": "Herunterladen",
+    "upload": "Hochladen",
+    "retry": "Wiederholen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "previous": "Vorherige",
+    "close": "Schließen",
+    "open": "Öffnen",
+    "yes": "Ja",
+    "no": "Nein"
+  },
+  "navigation": {
+    "home": "Startseite",
+    "features": "Funktionen",
+    "pricing": "Preise",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "logout": "Abmelden",
+    "dashboard": "Dashboard",
+    "profile": "Profil"
+  },
+  "home": {
+    "title": "KI-Bildverarbeitung, Für Immer Kostenlos",
+    "subtitle": "Keine Registrierung erforderlich, sofort einsatzbereit, in 10 Sekunden erledigt"
+  },
+  "features": {
+    "translate": {
+      "name": "KI Intelligente Übersetzung",
+      "description": "Unterstützung für über 150 Sprachen, behält das ursprüngliche Format bei"
+    },
+    "watermark": {
+      "name": "KI Wasserzeichen-Entfernung",
+      "description": "Intelligente Wasserzeichen-Erkennung, KI-Hintergrund-Reparatur"
+    }
+  },
+  "pricing": {
+    "title": "Wählen Sie Ihren Plan",
+    "free": {
+      "name": "Kostenloser Plan",
+      "price": "€0",
+      "period": "/Monat"
+    },
+    "professional": {
+      "name": "Professioneller Plan",
+      "price": "€12",
+      "period": "/Monat",
+      "popular": "Am Beliebtesten"
+    }
+  }
+}

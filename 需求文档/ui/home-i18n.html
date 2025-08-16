@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-page-title="home.title">智影AI助手 - 永久免费的AI图像处理器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- i18n Configuration and Core Library -->
+    <script src="../i18n/config.js"></script>
+    <script src="../i18n/i18n.js"></script>
+    <script src="../i18n/components/language-switcher.js"></script>
+    
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); }
+        .gradient-text { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .feature-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(99, 102, 241, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        .free-badge {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .counter {
+            animation: countUp 2s ease-out;
+        }
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* RTL Support */
+        body.rtl {
+            direction: rtl;
+        }
+        body.rtl .space-x-2 > * + * {
+            margin-right: 0.5rem;
+            margin-left: 0;
+        }
+        body.rtl .space-x-4 > * + * {
+            margin-right: 1rem;
+            margin-left: 0;
+        }
+        body.rtl .space-x-6 > * + * {
+            margin-right: 1.5rem;
+            margin-left: 0;
+        }
+        body.rtl .space-x-8 > * + * {
+            margin-right: 2rem;
+            margin-left: 0;
+        }
+        body.rtl .ml-2 {
+            margin-left: 0;
+            margin-right: 0.5rem;
+        }
+        body.rtl .mr-2 {
+            margin-right: 0;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="#" class="flex items-center space-x-2">
+                        <i class="fas fa-magic gradient-text text-2xl"></i>
+                        <span class="text-xl font-bold gradient-text" data-i18n="common.appName">智影AI助手</span>
+                    </a>
+                    <div class="hidden md:flex items-center">
+                        <span class="free-badge text-white text-sm font-medium px-3 py-1 rounded-full" data-i18n="common.freeBadge">
+                            永久免费 · 无需登录
+                        </span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="features.html" class="text-gray-600 hover:text-indigo-600 text-sm font-medium" data-i18n="navigation.features">功能特性</a>
+                    <a href="pricing.html" class="text-gray-600 hover:text-indigo-600 text-sm font-medium" data-i18n="navigation.pricing">升级专业版</a>
+                    
+                    <!-- Language Switcher -->
+                    <div id="language-switcher" data-language-switcher></div>
+                    
+                    <a href="login.html" class="text-gray-500 hover:text-indigo-600 text-sm">
+                        <i class="fas fa-user-circle text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <section class="py-16 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4" data-i18n="home.title">
+                    AI图像处理，永久免费
+                </h1>
+                <p class="text-xl text-gray-600 mb-2" data-i18n="home.subtitle">
+                    无需注册，打开即用，10秒搞定
+                </p>
+                <div class="flex items-center justify-center space-x-4 text-sm text-gray-500">
+                    <span class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-1"></i>
+                        <span data-i18n="home.features.free">永久免费</span>
+                    </span>
+                    <span class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-1"></i>
+                        <span data-i18n="home.features.noLogin">无需登录</span>
+                    </span>
+                    <span class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-1"></i>
+                        <span data-i18n="home.features.quality">专业品质</span>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Four Features Grid -->
+        <section class="px-4 pb-20">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- AI Smart Translation -->
+                    <div class="feature-card bg-white rounded-2xl p-8 shadow-lg border border-gray-100" 
+                         onclick="window.location.href='translate-simple.html'">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-language text-blue-600 text-2xl"></i>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-1 rounded-full" data-i18n="common.free">
+                                免费使用
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3" data-i18n="home.fourFeatures.translate.title">AI智能翻译</h3>
+                        <p class="text-gray-600 mb-6 whitespace-pre-line" data-i18n="home.fourFeatures.translate.description">支持150+语言，保持原格式
+专为证件和文档优化</p>
+                        <button class="w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                            <i class="fas fa-arrow-right mr-2"></i><span data-i18n="home.fourFeatures.translate.button">立即使用</span>
+                        </button>
+                    </div>
+
+                    <!-- AI Watermark Removal -->
+                    <div class="feature-card bg-white rounded-2xl p-8 shadow-lg border border-gray-100" 
+                         onclick="window.location.href='watermark-simple.html'">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-eraser text-purple-600 text-2xl"></i>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-1 rounded-full" data-i18n="common.free">
+                                免费使用
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3" data-i18n="home.fourFeatures.watermark.title">AI去水印</h3>
+                        <p class="text-gray-600 mb-6 whitespace-pre-line" data-i18n="home.fourFeatures.watermark.description">智能识别各类水印
+AI修复背景，效果自然</p>
+                        <button class="w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                            <i class="fas fa-arrow-right mr-2"></i><span data-i18n="home.fourFeatures.watermark.button">立即使用</span>
+                        </button>
+                    </div>
+
+                    <!-- AI Text Editor -->
+                    <div class="feature-card bg-white rounded-2xl p-8 shadow-lg border border-gray-100" 
+                         onclick="window.location.href='text-edit-simple.html'">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-edit text-emerald-600 text-2xl"></i>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-1 rounded-full" data-i18n="common.free">
+                                免费使用
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3" data-i18n="home.fourFeatures.textEdit.title">AI文字编辑</h3>
+                        <p class="text-gray-600 mb-6 whitespace-pre-line" data-i18n="home.fourFeatures.textEdit.description">精准识别图片文字
+智能匹配字体，效果自然</p>
+                        <button class="w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                            <i class="fas fa-arrow-right mr-2"></i><span data-i18n="home.fourFeatures.textEdit.button">立即使用</span>
+                        </button>
+                    </div>
+
+                    <!-- AI Image Processing -->
+                    <div class="feature-card bg-white rounded-2xl p-8 shadow-lg border border-gray-100" 
+                         onclick="window.location.href='ai-edit-simple.html'">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-wand-magic-sparkles text-orange-600 text-2xl"></i>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-1 rounded-full" data-i18n="common.free">
+                                免费使用
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3" data-i18n="home.fourFeatures.imageProcess.title">AI图像处理</h3>
+                        <p class="text-gray-600 mb-6 whitespace-pre-line" data-i18n="home.fourFeatures.imageProcess.description">智能美颜、抠图换背景
+专业级P图效果</p>
+                        <button class="w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                            <i class="fas fa-arrow-right mr-2"></i><span data-i18n="home.fourFeatures.imageProcess.button">立即使用</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="bg-gray-100 py-12">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="counter">
+                        <p class="text-3xl font-bold gradient-text mb-1">50,000+</p>
+                        <p class="text-sm text-gray-600" data-i18n="home.stats.activeUsers">活跃用户</p>
+                    </div>
+                    <div class="counter" style="animation-delay: 0.2s;">
+                        <p class="text-3xl font-bold gradient-text mb-1">
+                            <span id="todayCount">12,345</span>+
+                        </p>
+                        <p class="text-sm text-gray-600" data-i18n="home.stats.todayProcessed">今日处理</p>
+                    </div>
+                    <div class="counter" style="animation-delay: 0.4s;">
+                        <p class="text-3xl font-bold gradient-text mb-1">10<span data-i18n="home.stats.seconds">秒</span></p>
+                        <p class="text-sm text-gray-600" data-i18n="home.stats.avgTime">平均处理时间</p>
+                    </div>
+                    <div class="counter" style="animation-delay: 0.6s;">
+                        <p class="text-3xl font-bold gradient-text mb-1">99.9%</p>
+                        <p class="text-sm text-gray-600" data-i18n="home.stats.satisfaction">满意度</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simple Steps Section -->
+        <section class="py-16 px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-2xl font-bold text-gray-900 mb-8" data-i18n="home.steps.title">简单三步，轻松搞定</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-12">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold" data-i18n="home.steps.step1.number">
+                            1
+                        </div>
+                        <div class="text-left">
+                            <p class="font-medium text-gray-900" data-i18n="home.steps.step1.title">选择功能</p>
+                            <p class="text-sm text-gray-600" data-i18n="home.steps.step1.description">点击需要的功能</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400 hidden md:block"></i>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold" data-i18n="home.steps.step2.number">
+                            2
+                        </div>
+                        <div class="text-left">
+                            <p class="font-medium text-gray-900" data-i18n="home.steps.step2.title">上传文件</p>
+                            <p class="text-sm text-gray-600" data-i18n="home.steps.step2.description">拖拽或点击上传</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400 hidden md:block"></i>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold" data-i18n="home.steps.step3.number">
+                            3
+                        </div>
+                        <div class="text-left">
+                            <p class="font-medium text-gray-900" data-i18n="home.steps.step3.title">下载结果</p>
+                            <p class="text-sm text-gray-600" data-i18n="home.steps.step3.description">AI处理完成</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-100 py-8">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                        <i class="fas fa-magic gradient-text text-xl"></i>
+                        <span class="font-medium text-gray-700" data-i18n="common.appName">智影AI助手</span>
+                        <span class="text-sm text-gray-500">- <span data-i18n="home.footer.description">永久免费的AI图像处理器</span></span>
+                    </div>
+                    <div class="flex items-center space-x-6 text-sm text-gray-500">
+                        <a href="#" class="hover:text-indigo-600" data-i18n="home.footer.links.about">关于我们</a>
+                        <a href="#" class="hover:text-indigo-600" data-i18n="home.footer.links.terms">使用条款</a>
+                        <a href="#" class="hover:text-indigo-600" data-i18n="home.footer.links.privacy">隐私政策</a>
+                        <a href="#" class="hover:text-indigo-600" data-i18n="home.footer.links.contact">联系我们</a>
+                    </div>
+                </div>
+                <div class="text-center mt-6 text-xs text-gray-400" data-i18n="home.footer.copyright">
+                    © 2025 智影AI助手. All rights reserved. 
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Today's processing count animation
+        let count = 12345;
+        setInterval(() => {
+            count += Math.floor(Math.random() * 5) + 1;
+            document.getElementById('todayCount').textContent = count.toLocaleString();
+        }, 5000);
+
+        // Page load animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

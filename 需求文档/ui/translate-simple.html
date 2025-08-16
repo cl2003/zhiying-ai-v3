@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI智能翻译 - 智影AI助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/js/toast.js"></script>
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); }
+        .gradient-text { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .upload-area { 
+            border: 3px dashed #E5E7EB; 
+            transition: all 0.3s ease;
+            min-height: 300px;
+        }
+        .upload-area:hover { 
+            border-color: #6366F1; 
+            background-color: #F9FAFB;
+        }
+        .upload-area.dragging {
+            border-color: #6366F1;
+            background-color: #EEF2FF;
+            border-style: solid;
+        }
+        .free-badge {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .processing-animation {
+            animation: processing 1.5s ease-in-out infinite;
+        }
+        @keyframes processing {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .result-preview {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .result-preview.show {
+            max-height: 600px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 简化的顶部导航 -->
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-language text-blue-600 text-xl"></i>
+                        <span class="text-lg font-semibold text-gray-900">AI智能翻译</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="free-badge text-white text-xs px-3 py-1 rounded-full">
+                        永久免费
+                    </span>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500">今日剩余</p>
+                        <p class="text-sm font-semibold text-gray-900" id="quotaCount">10次</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- 简单的三步提示 -->
+        <div class="bg-blue-50 rounded-xl p-4 mb-8 flex items-center justify-between">
+            <div class="flex items-center space-x-8">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                    <span class="ml-2 text-sm text-gray-700">上传文件</span>
+                </div>
+                <i class="fas fa-arrow-right text-gray-400"></i>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                    <span class="ml-2 text-sm text-gray-700">AI翻译</span>
+                </div>
+                <i class="fas fa-arrow-right text-gray-400"></i>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                    <span class="ml-2 text-sm text-gray-700">下载结果</span>
+                </div>
+            </div>
+            <button class="text-blue-600 text-sm hover:text-blue-700">
+                <i class="fas fa-question-circle mr-1"></i>帮助
+            </button>
+        </div>
+
+        <!-- 主要上传区域 -->
+        <div class="bg-white rounded-2xl shadow-sm p-8" id="uploadSection">
+            <!-- 上传区域 -->
+            <div class="upload-area rounded-xl p-12 text-center cursor-pointer relative" id="uploadArea">
+                <input type="file" class="hidden" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                
+                <div id="uploadPrompt">
+                    <i class="fas fa-cloud-upload-alt text-6xl text-gray-300 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-gray-700 mb-2">拖拽文件到此处</h3>
+                    <p class="text-gray-500 mb-4">或点击选择文件</p>
+                    <p class="text-sm text-gray-400">支持 PDF、JPG、PNG、DOC、DOCX 格式，最大 10MB</p>
+                </div>
+
+                <!-- 文件预览（上传后显示） -->
+                <div id="filePreview" class="hidden">
+                    <div class="flex items-center justify-center">
+                        <i class="fas fa-file-alt text-4xl text-blue-600 mr-4"></i>
+                        <div class="text-left">
+                            <p class="font-medium text-gray-900" id="fileName">document.pdf</p>
+                            <p class="text-sm text-gray-500" id="fileSize">2.3 MB</p>
+                        </div>
+                    </div>
+                    <button class="mt-4 text-sm text-red-600 hover:text-red-700" onclick="removeFile()">
+                        <i class="fas fa-times mr-1"></i>更换文件
+                    </button>
+                </div>
+            </div>
+
+            <!-- 简化的语言选择 -->
+            <div class="mt-6 grid grid-cols-2 gap-4" id="languageSelection" style="display: none;">
+                <div>
+                    <label class="block text-sm text-gray-600 mb-2">源语言</label>
+                    <select class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-blue-500 focus:outline-none">
+                        <option value="auto" selected>自动检测</option>
+                        <option value="zh">中文</option>
+                        <option value="en">英语</option>
+                        <option value="ja">日语</option>
+                        <option value="ko">韩语</option>
+                        <option value="fr">法语</option>
+                        <option value="de">德语</option>
+                        <option value="es">西班牙语</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-2">目标语言</label>
+                    <select class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-blue-500 focus:outline-none">
+                        <option value="en" selected>英语</option>
+                        <option value="zh">中文</option>
+                        <option value="ja">日语</option>
+                        <option value="ko">韩语</option>
+                        <option value="fr">法语</option>
+                        <option value="de">德语</option>
+                        <option value="es">西班牙语</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 开始翻译按钮 -->
+            <button id="translateBtn" class="mt-6 w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled onclick="startTranslation()">
+                <i class="fas fa-language mr-2"></i>开始翻译
+            </button>
+        </div>
+
+        <!-- 处理中状态 -->
+        <div class="bg-white rounded-2xl shadow-sm p-8 hidden" id="processingSection">
+            <div class="text-center">
+                <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-language text-white text-3xl animate-pulse"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">正在翻译中...</h3>
+                <p class="text-gray-600 mb-6">AI正在处理您的文档，请稍候</p>
+                
+                <!-- 进度条 -->
+                <div class="w-full bg-gray-200 rounded-full h-3 mb-4 overflow-hidden">
+                    <div class="gradient-bg h-3 rounded-full relative processing-animation" style="width: 100%;">
+                        <div class="absolute inset-0 bg-white opacity-30 processing-animation"></div>
+                    </div>
+                </div>
+                
+                <p class="text-sm text-gray-500">预计剩余 <span id="timeRemaining">10</span> 秒</p>
+            </div>
+        </div>
+
+        <!-- 结果展示 -->
+        <div class="bg-white rounded-2xl shadow-sm p-8 hidden" id="resultSection">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold text-gray-900">
+                    <i class="fas fa-check-circle text-green-500 mr-2"></i>翻译完成！
+                </h3>
+                <button class="text-gray-500 hover:text-gray-700" onclick="resetTranslation()">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+
+            <!-- 结果预览区 -->
+            <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm font-medium text-gray-700">翻译预览</span>
+                    <button class="text-sm text-blue-600 hover:text-blue-700" onclick="togglePreview()">
+                        <i class="fas fa-eye mr-1"></i>查看详情
+                    </button>
+                </div>
+                
+                <!-- 简单预览 -->
+                <div class="flex items-center justify-center py-8">
+                    <div class="text-center">
+                        <i class="fas fa-file-alt text-4xl text-green-600 mb-3"></i>
+                        <p class="font-medium text-gray-900">document_translated.pdf</p>
+                        <p class="text-sm text-gray-500">3.1 MB</p>
+                    </div>
+                </div>
+
+                <!-- 详细预览（默认隐藏） -->
+                <div class="result-preview mt-4">
+                    <div class="border-t pt-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-600 mb-2">原文（中文）</p>
+                                <div class="bg-white rounded-lg p-4 text-sm">
+                                    <p>这是一份示例文档...</p>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-2">译文（英文）</p>
+                                <div class="bg-white rounded-lg p-4 text-sm">
+                                    <p>This is a sample document...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下载按钮 -->
+            <button class="w-full gradient-bg text-white py-4 rounded-xl font-medium text-lg hover:shadow-lg transition-all">
+                <i class="fas fa-download mr-2"></i>下载翻译文件
+            </button>
+
+            <!-- 满意度反馈 -->
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-600 mb-2">翻译效果如何？</p>
+                <div class="flex items-center justify-center space-x-2">
+                    <button class="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">
+                        <i class="fas fa-thumbs-up mr-1"></i>满意
+                    </button>
+                    <button class="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">
+                        <i class="fas fa-thumbs-down mr-1"></i>不满意
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 升级提示（额度用完时显示） -->
+        <div class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-6 hidden" id="upgradePrompt">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-1">想要更多？升级专业版</h4>
+                    <p class="text-sm text-gray-600">无限次使用 · 50MB大文件 · 批量翻译 · 优先处理</p>
+                </div>
+                <button class="gradient-bg text-white px-6 py-2 rounded-lg text-sm font-medium hover:shadow-lg">
+                    ¥29/月
+                </button>
+            </div>
+        </div>
+
+        <!-- 底部说明 -->
+        <div class="mt-12 text-center text-sm text-gray-500">
+            <p>支持150+语言互译 · 保持原格式 · 专业术语准确</p>
+            <p class="mt-2">
+                <a href="features.html#translate" class="text-blue-600 hover:text-blue-700">了解更多功能</a>
+                <span class="mx-2">·</span>
+                <a href="#" class="text-blue-600 hover:text-blue-700">常见问题</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        // 文件上传处理
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const translateBtn = document.getElementById('translateBtn');
+        const languageSelection = document.getElementById('languageSelection');
+        let quotaCount = 10;
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragging');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragging');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragging');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            // 检查文件大小
+            if (file.size > 10 * 1024 * 1024) {
+                showError('文件大小不能超过10MB，升级专业版支持50MB文件');
+                return;
+            }
+
+            // 显示文件信息
+            document.getElementById('uploadPrompt').classList.add('hidden');
+            document.getElementById('filePreview').classList.remove('hidden');
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = (file.size / 1024 / 1024).toFixed(1) + ' MB';
+            
+            // 显示语言选择
+            languageSelection.style.display = 'grid';
+            translateBtn.disabled = false;
+        }
+
+        function removeFile() {
+            document.getElementById('uploadPrompt').classList.remove('hidden');
+            document.getElementById('filePreview').classList.add('hidden');
+            languageSelection.style.display = 'none';
+            translateBtn.disabled = true;
+            fileInput.value = '';
+        }
+
+        function startTranslation() {
+            if (quotaCount <= 0) {
+                document.getElementById('upgradePrompt').classList.remove('hidden');
+                return;
+            }
+
+            // 切换到处理状态
+            document.getElementById('uploadSection').classList.add('hidden');
+            document.getElementById('processingSection').classList.remove('hidden');
+
+            // 模拟处理过程
+            let timeLeft = 10;
+            const timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timeRemaining').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    showResult();
+                }
+            }, 1000);
+        }
+
+        function showResult() {
+            // 更新剩余次数
+            quotaCount--;
+            document.getElementById('quotaCount').textContent = quotaCount + '次';
+
+            // 切换到结果状态
+            document.getElementById('processingSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+
+            // 如果额度即将用完，显示升级提示
+            if (quotaCount <= 3) {
+                setTimeout(() => {
+                    document.getElementById('upgradePrompt').classList.remove('hidden');
+                }, 2000);
+            }
+        }
+
+        function resetTranslation() {
+            // 重置所有状态
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('uploadSection').classList.remove('hidden');
+            removeFile();
+        }
+
+        function togglePreview() {
+            const preview = document.querySelector('.result-preview');
+            preview.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+{
+  "common": {
+    "appName": "Assistant AI Zhiying",
+    "tagline": "Processeur d'Images AI Gratuit Pour Toujours - Sans Inscription",
+    "philosophy": "Simple, Pratique, Rapide, Haute Qualité",
+    "free": "Gratuit",
+    "freeBadge": "Gratuit Pour Toujours · Sans Inscription",
+    "start": "Commencer",
+    "learnMore": "En Savoir Plus",
+    "uploadFile": "Télécharger Fichier",
+    "download": "Télécharger",
+    "processing": "Traitement...",
+    "complete": "Terminé",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "view": "Voir",
+    "share": "Partager",
+    "help": "Aide",
+    "settings": "Paramètres",
+    "language": "Langue",
+    "quota": "Quota",
+    "quotaRemaining": "Restant Aujourd'hui",
+    "times": "fois",
+    "unlimited": "Illimité",
+    "upgrade": "Mettre à Niveau",
+    "professional": "Professionnel",
+    "enterprise": "Entreprise"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "features": "Fonctionnalités",
+    "pricing": "Tarifs",
+    "howToUse": "Comment Utiliser",
+    "about": "À Propos",
+    "contact": "Contact",
+    "login": "Connexion",
+    "register": "S'inscrire",
+    "dashboard": "Tableau de Bord"
+  },
+  "home": {
+    "title": "Traitement d'Images AI, Gratuit Pour Toujours",
+    "subtitle": "Sans inscription, accès instantané, terminé en 10 secondes",
+    "features": {
+      "free": "Toujours Gratuit",
+      "noLogin": "Sans Inscription",
+      "quality": "Qualité Professionnelle"
+    },
+    "fourFeatures": {
+      "translate": {
+        "title": "Traduction AI Intelligente",
+        "description": "Plus de 150 langues\nConserve le format original",
+        "button": "Utiliser Maintenant"
+      },
+      "watermark": {
+        "title": "Suppression de Filigrane AI",
+        "description": "Détection intelligente\nRestauration naturelle du fond",
+        "button": "Utiliser Maintenant"
+      },
+      "textEdit": {
+        "title": "Éditeur de Texte AI",
+        "description": "Reconnaissance précise\nCorrespondance intelligente des polices",
+        "button": "Utiliser Maintenant"
+      },
+      "imageProcess": {
+        "title": "Traitement d'Images AI",
+        "description": "Embellissement intelligent\nSuppression d'arrière-plan et plus",
+        "button": "Utiliser Maintenant"
+      }
+    },
+    "stats": {
+      "activeUsers": "Utilisateurs Actifs",
+      "todayProcessed": "Traités Aujourd'hui",
+      "avgTime": "Temps Moyen",
+      "satisfaction": "Satisfaction",
+      "seconds": "secondes"
+    },
+    "steps": {
+      "title": "Trois Étapes Simples",
+      "step1": {
+        "number": "1",
+        "title": "Choisir la Fonction",
+        "description": "Cliquez sur la fonction désirée"
+      },
+      "step2": {
+        "number": "2",
+        "title": "Télécharger le Fichier",
+        "description": "Glissez ou cliquez"
+      },
+      "step3": {
+        "number": "3",
+        "title": "Télécharger le Résultat",
+        "description": "Traitement AI terminé"
+      }
+    },
+    "footer": {
+      "description": "Processeur d'Images AI Gratuit Pour Toujours",
+      "links": {
+        "about": "À Propos de Nous",
+        "terms": "Conditions d'Utilisation",
+        "privacy": "Politique de Confidentialité",
+        "contact": "Nous Contacter"
+      },
+      "copyright": "© 2025 Assistant AI Zhiying. Tous droits réservés."
+    }
+  },
+  "features": {
+    "title": "Fonctionnalités AI Puissantes, Expérience Utilisateur Simple",
+    "subtitle": "Quatre fonctions principales couvrant tous vos besoins de traitement d'images",
+    "highlights": {
+      "fast": "Temps moyen 10s",
+      "secure": "Sécurité par cryptage",
+      "languages": "Plus de 150 langues"
+    },
+    "translate": {
+      "title": "Traduction AI Intelligente",
+      "subtitle": "Moteur de traduction intelligent optimisé pour les documents",
+      "features": {
+        "languages": {
+          "title": "Plus de 150 Langues",
+          "description": "Couvre les principales langues mondiales"
+        },
+        "format": {
+          "title": "Conservation Parfaite du Format",
+          "description": "Rétention 1:1 du format original"
+        },
+        "accuracy": {
+          "title": "Terminologie Professionnelle",
+          "description": "Bases de données de traduction officielles intégrées"
+        },
+        "batch": {
+          "title": "Traitement par Lots",
+          "description": "Plusieurs fichiers simultanément"
+        }
+      },
+      "supportedDocs": {
+        "title": "Types de Documents Supportés",
+        "license": "Permis de Conduire",
+        "passport": "Passeport",
+        "transcript": "Relevé de Notes",
+        "certificate": "Certificats",
+        "more": "Et plus de documents officiels..."
+      },
+      "useCases": {
+        "title": "Cas d'Usage",
+        "case1": "Traduction de permis et passeports",
+        "case2": "Traduction de relevés académiques",
+        "case3": "Contrats et documents commerciaux",
+        "case4": "Rapports médicaux et ordonnances"
+      },
+      "tip": "L'AI identifie automatiquement les types de documents et utilise des bases de données terminologiques professionnelles"
+    },
+    "comparison": {
+      "title": "Comparaison des Fonctionnalités",
+      "features": {
+        "dailyQuota": "Quota Quotidien",
+        "fileSize": "Taille Maximale",
+        "batchProcess": "Traitement par Lots",
+        "speed": "Vitesse",
+        "quality": "Qualité",
+        "storage": "Stockage",
+        "api": "Accès API",
+        "support": "Support"
+      },
+      "free": {
+        "title": "Plan Gratuit",
+        "subtitle": "Toujours Gratuit",
+        "dailyQuota": "10 fois/jour",
+        "fileSize": "10MB",
+        "batchProcess": "Jusqu'à 3 fichiers",
+        "speed": "Vitesse standard",
+        "quality": "Haute qualité",
+        "storage": "7 jours",
+        "api": false,
+        "support": "Support communautaire"
+      },
+      "pro": {
+        "title": "Professionnel",
+        "price": "€4.49/mois",
+        "dailyQuota": "Illimité",
+        "fileSize": "50MB",
+        "batchProcess": "Jusqu'à 20 fichiers",
+        "speed": "Traitement prioritaire",
+        "quality": "Ultra haute qualité",
+        "storage": "Permanent",
+        "api": true,
+        "support": "Support 24/7"
+      },
+      "upgradeButton": "Passer à Pro"
+    },
+    "faq": {
+      "title": "Questions Fréquentes",
+      "q1": {
+        "question": "Est-ce vraiment gratuit pour toujours ?",
+        "answer": "Oui ! Nous promettons que les fonctionnalités de base resteront gratuites pour toujours, sans inscription requise. Vous obtenez 10 utilisations gratuites par jour, suffisantes pour la plupart des besoins quotidiens. Si vous avez besoin de plus ou de fonctionnalités avancées, vous pouvez passer à Pro."
+      },
+      "q2": {
+        "question": "Combien de temps les fichiers traités sont-ils sauvegardés ?",
+        "answer": "Les fichiers des utilisateurs gratuits sont sauvegardés dans le cloud pendant 7 jours et peuvent être téléchargés à tout moment. Les utilisateurs Pro bénéficient d'un stockage cloud permanent avec tous les enregistrements de traitement sauvegardés."
+      },
+      "q3": {
+        "question": "Quels formats de fichiers sont pris en charge ?",
+        "answer": "Nous prenons en charge les principaux formats d'image (JPG, PNG, GIF, BMP, WEBP) et formats de document (PDF, DOC, DOCX). Différentes fonctions prennent en charge des formats légèrement différents."
+      },
+      "q4": {
+        "question": "Mes données sont-elles sécurisées ?",
+        "answer": "Absolument ! Nous utilisons un cryptage de niveau bancaire pour protéger vos données. Tous les transferts de fichiers sont cryptés via HTTPS, et les caches du serveur sont automatiquement nettoyés après le traitement."
+      }
+    },
+    "cta": {
+      "title": "Prêt à Découvrir la Magie de l'AI ?",
+      "subtitle": "Sans inscription, commencez votre premier traitement d'images AI maintenant",
+      "startButton": "Commencer Gratuitement",
+      "tutorialButton": "Voir le Tutoriel"
+    }
+  },
+  "translate": {
+    "pageTitle": "Traduction AI Intelligente - Assistant AI Zhiying",
+    "steps": {
+      "upload": "Télécharger Fichier",
+      "translate": "Traduire avec AI",
+      "download": "Télécharger Résultat"
+    },
+    "upload": {
+      "dragText": "Glissez les fichiers ici",
+      "clickText": "ou cliquez pour sélectionner",
+      "supportText": "Supporte PDF, JPG, PNG, DOC, DOCX jusqu'à 10MB",
+      "changeFile": "Changer de Fichier"
+    },
+    "languages": {
+      "source": "Langue Source",
+      "target": "Langue Cible",
+      "auto": "Détection Automatique",
+      "chinese": "Chinois",
+      "english": "Anglais",
+      "japanese": "Japonais",
+      "korean": "Coréen",
+      "french": "Français",
+      "german": "Allemand",
+      "spanish": "Espagnol"
+    },
+    "processing": {
+      "title": "Traduction en cours...",
+      "subtitle": "L'AI traite votre document, veuillez patienter",
+      "timeRemaining": "Temps restant",
+      "seconds": "secondes"
+    },
+    "result": {
+      "title": "Traduction Terminée !",
+      "preview": "Aperçu de la Traduction",
+      "viewDetails": "Voir les Détails",
+      "original": "Original",
+      "translated": "Traduction",
+      "downloadButton": "Télécharger la Traduction",
+      "satisfaction": {
+        "title": "Comment était la traduction ?",
+        "good": "Bien",
+        "bad": "Pas Bien"
+      }
+    },
+    "upgrade": {
+      "title": "Vous Voulez Plus ? Passez à Pro",
+      "features": "Utilisations illimitées · Fichiers de 50MB · Traduction par lots · Traitement prioritaire",
+      "price": "€4.49/mois"
+    },
+    "footer": {
+      "features": "Plus de 150 langues · Format préservé · Précision professionnelle",
+      "learnMore": "En Savoir Plus",
+      "faq": "FAQ"
+    }
+  },
+  "errors": {
+    "fileTooBig": "La taille du fichier ne peut pas dépasser 10MB, passez à Pro pour le support 50MB",
+    "unsupportedFormat": "Format de fichier non supporté",
+    "uploadFailed": "Échec du téléchargement, veuillez réessayer",
+    "processingFailed": "Échec du traitement, veuillez réessayer",
+    "networkError": "Erreur réseau, vérifiez votre connexion",
+    "quotaExceeded": "Quota quotidien dépassé",
+    "serverError": "Erreur serveur, réessayez plus tard"
+  },
+  "watermark": {
+    "pageTitle": "Suppression de Filigrane AI - Assistant AI Zhiying",
+    "description": "L'AI détecte automatiquement les filigranes et répare intelligemment les arrière-plans avec des résultats naturels",
+    "viewExample": "Voir Exemple",
+    "removeButton": "Supprimer le Filigrane",
+    "upload": {
+      "dragText": "Glissez les images ici",
+      "clickText": "ou cliquez pour sélectionner",
+      "supportText": "Supporte JPG, PNG, WEBP jusqu'à 10MB",
+      "changeImage": "Changer d'Image"
+    },
+    "example": {
+      "before": "Avant",
+      "after": "Après",
+      "originalAlt": "Exemple original",
+      "resultAlt": "Exemple résultat"
+    },
+    "processing": {
+      "title": "Traitement AI en cours...",
+      "subtitle": "Détection et suppression du filigrane, veuillez patienter",
+      "step1": "Détecter le Filigrane",
+      "step2": "Supprimer le Filigrane",
+      "step3": "Réparer l'Arrière-plan"
+    },
+    "result": {
+      "title": "Filigrane Supprimé !",
+      "comparison": "Comparaison de l'Effet",
+      "original": "Original",
+      "processed": "Traité",
+      "originalSimulated": "Original (Simulé)",
+      "downloadButton": "Télécharger l'Image Sans Filigrane",
+      "processAnother": "Traiter une Autre Image"
+    },
+    "upgrade": {
+      "title": "Besoin de traiter plus d'images ?",
+      "features": "Passez à Pro pour la suppression illimitée de filigranes · Traitement par lots · Support 4K HD"
+    },
+    "footer": {
+      "features": "Détection intelligente de tous les filigranes · Réparation AI de l'arrière-plan · Résultats naturels et parfaits",
+      "learnMore": "En Savoir Plus",
+      "tutorial": "Tutoriel"
+    }
+  },
+  "textEdit": {
+    "pageTitle": "Éditeur de Texte AI - Assistant AI Zhiying",
+    "description": "Modifiez directement le texte dans les images, l'AI correspond intelligemment les polices avec des résultats naturels",
+    "tips": "Astuces",
+    "detectButton": "Détecter le Texte",
+    "upload": {
+      "dragText": "Glissez les images ici",
+      "clickText": "ou cliquez pour sélectionner des images",
+      "supportText": "Supporte les images avec du texte, comme captures d'écran, affiches, documents",
+      "changeImage": "Changer d'Image"
+    },
+    "useCases": {
+      "chat": "Captures de Chat",
+      "poster": "Texte d'Affiche",
+      "document": "Info de Document"
+    },
+    "detecting": {
+      "title": "Détection du texte...",
+      "subtitle": "L'AI analyse le contenu textuel de l'image"
+    },
+    "edit": {
+      "detected": "Détecté",
+      "textItems": "éléments de texte",
+      "instruction": "Cliquez sur le texte surligné ci-dessous pour éditer",
+      "originalText": "Texte original :",
+      "newTextPlaceholder": "Entrez le nouveau texte",
+      "applyButton": "Appliquer les Modifications",
+      "sampleText1": "Bienvenue dans notre service",
+      "sampleText2": "Facile à utiliser et modifier",
+      "sampleText3": "L'AI correspond les polices intelligemment",
+      "sampleText4": "Résultats naturels et réalistes",
+      "sampleText5": "Cliquez pour modifier le texte"
+    },
+    "processing": {
+      "title": "Traitement en cours...",
+      "subtitle": "L'AI remplace le texte et optimise les effets"
+    },
+    "result": {
+      "title": "Édition de texte terminée !",
+      "downloadButton": "Télécharger l'image éditée",
+      "continueEdit": "Continuer l'édition"
+    },
+    "upgrade": {
+      "title": "Besoin de fonctionnalités d'édition plus puissantes ?",
+      "features": "La version Pro supporte le remplacement par lots · Effets de police avancés · Export PSD",
+      "button": "Découvrir Pro"
+    },
+    "footer": {
+      "features": "Reconnaissance précise du texte · Correspondance intelligente des polices · Résultats naturels réalistes",
+      "learnMore": "Découvrir plus de fonctionnalités",
+      "tutorial": "Tutoriel vidéo"
+    }
+  },
+  "aiEdit": {
+    "pageTitle": "Traitement d'Images IA - Assistant IA Zhiying",
+    "selectFeature": "Sélectionner la Fonction de Traitement",
+    "processButton": "Commencer le Traitement",
+    "features": {
+      "beautify": {
+        "title": "Embellissement en Un Clic",
+        "description": "Amélioration naturelle de portraits"
+      },
+      "background": {
+        "title": "Suppression Intelligente d'Arrière-plan",
+        "description": "Changer l'arrière-plan"
+      },
+      "enhance": {
+        "title": "Amélioration d'Image",
+        "description": "Améliorer la netteté"
+      },
+      "style": {
+        "title": "Transfert de Style",
+        "description": "Effets artistiques"
+      }
+    },
+    "upload": {
+      "dragText": "Glissez l'image ici",
+      "clickText": "ou cliquez pour sélectionner une image",
+      "supportText": "Supporte les formats JPG, PNG, WEBP, maximum 10MB",
+      "changeImage": "Changer l'Image"
+    },
+    "options": {
+      "beautify": {
+        "intensity": "Intensité d'Embellissement",
+        "natural": "Naturel",
+        "fresh": "Frais",
+        "professional": "Professionnel"
+      },
+      "background": {
+        "selectNew": "Sélectionner un Nouvel Arrière-plan",
+        "transparent": "Transparent"
+      },
+      "enhance": {
+        "selectScale": "Sélectionner l'Échelle d'Amélioration",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x",
+        "proOnly": "(Pro Seulement)"
+      },
+      "style": {
+        "selectStyle": "Sélectionner le Style Artistique",
+        "oilPainting": "Peinture à l'Huile",
+        "sketch": "Esquisse",
+        "watercolor": "Aquarelle"
+      }
+    },
+    "processing": {
+      "title": "IA en Traitement...",
+      "beautify": "Application des effets d'embellissement",
+      "background": "Suppression intelligente de l'arrière-plan",
+      "enhance": "Amélioration de la qualité d'image",
+      "style": "Conversion de style"
+    },
+    "result": {
+      "title": "Traitement Terminé !",
+      "viewOriginal": "Voir l'Original",
+      "viewEffect": "Voir l'Effet",
+      "downloadButton": "Télécharger l'Image",
+      "shareButton": "Partager",
+      "processAnother": "Traiter une Autre Image"
+    },
+    "upgrade": {
+      "title": "Débloquez Plus de Fonctions Professionnelles",
+      "features": "Super Résolution 8x · Traitement par Lots · Filtres Avancés · Support RAW",
+      "button": "Passer à Pro"
+    },
+    "footer": {
+      "features": "Embellissement Intelligent IA · Suppression Professionnelle d'Arrière-plan · Amélioration d'Image · Transfert de Style",
+      "learnMore": "Découvrir Plus de Fonctions",
+      "tips": "Conseils d'Utilisation"
+    },
+    "errors": {
+      "selectFeature": "Veuillez sélectionner une fonction de traitement"
+    }
+  },
+  "pricing": {
+    "title": "Choisissez Votre Plan",
+    "monthly": "Mensuel",
+    "yearly": "Annuel",
+    "save": "Économisez",
+    "mostPopular": "Le Plus Populaire",
+    "currentPlan": "Plan Actuel",
+    "choosePlan": "Choisir le Plan",
+    "contactSales": "Contacter les Ventes",
+    "features": {
+      "included": "Ce qui est Inclus",
+      "everything": "Tout inclus, plus :"
+    }
+  }
+}
