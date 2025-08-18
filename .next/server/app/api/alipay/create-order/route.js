@@ -1,0 +1,29 @@
+"use strict";(()=>{var e={};e.id=2040,e.ids=[2040],e.modules={20399:e=>{e.exports=require("next/dist/compiled/next-server/app-page.runtime.prod.js")},30517:e=>{e.exports=require("next/dist/compiled/next-server/app-route.runtime.prod.js")},39491:e=>{e.exports=require("assert")},14300:e=>{e.exports=require("buffer")},22057:e=>{e.exports=require("constants")},6113:e=>{e.exports=require("crypto")},12:(e,t,r)=>{r.r(t),r.d(t,{originalPathname:()=>A,patchFetch:()=>g,requestAsyncStorage:()=>c,routeModule:()=>l,serverHooks:()=>d,staticGenerationAsyncStorage:()=>y});var a={};r.r(a),r.d(a,{POST:()=>u});var s=r(49303),i=r(88716),o=r(60670),n=r(87070),p=r(8004);async function u(e){try{let{planData:t,userInfo:r}=await e.json(),a=`AI_${Date.now()}_${Math.random().toString(36).substr(2,9)}`,s={outTradeNo:a,totalAmount:t.finalPrice.toString(),subject:`智影AI助手 - ${t.name}`,body:`订阅${t.name}，${"yearly"===t.billingType?"年付":"月付"}套餐`},i=p.S.buildPayUrl(s);return n.NextResponse.json({success:!0,data:{payUrl:i,outTradeNo:a,orderData:s}})}catch(e){return console.error("创建支付订单失败:",e),n.NextResponse.json({success:!1,message:"创建支付订单失败",error:e instanceof Error?e.message:"未知错误"},{status:500})}}let l=new s.AppRouteRouteModule({definition:{kind:i.x.APP_ROUTE,page:"/api/alipay/create-order/route",pathname:"/api/alipay/create-order",filename:"route",bundlePath:"app/api/alipay/create-order/route"},resolvedPagePath:"D:\\桌面\\智影AI助手\\zhiying-ai-v3\\app\\api\\alipay\\create-order\\route.ts",nextConfigOutput:"",userland:a}),{requestAsyncStorage:c,staticGenerationAsyncStorage:y,serverHooks:d}=l,A="/api/alipay/create-order/route";function g(){return(0,o.patchFetch)({serverHooks:d,staticGenerationAsyncStorage:y})}},8004:(e,t,r)=>{r.d(t,{S:()=>o});var a=r(58690),s=r.n(a);let i={appId:"9021000146601945",privateKey:`-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEAyD+iKLbK3v91Y8wQq42dXItaCDuse8tTbREsjBiocJZgh2y7
+UvJL9erVggvy/PwTdEzIvDRtNPzx9mzGom7K1WI1YxvhymACXclwLutTR6Kkuk8v
+swOPrP22Qp8JKL8uEglPIhSFo1PwabKqXcav9f6zSASvXBm/B1HI8Iop7JVsQ5Ih
+nJclpYZj2JKFhAoAqqLc9KUZrfs6qkPGeHIBUh5Z71mhQ9WfazCu6N7130j8ygoc
+1O9P/OA6z6awWyKYIyLD2YlO+pBjTW7fJpCH1mBAJrnZxPANn6xuqgPUNDnIB7AQ
+R54qi96zb4ZO65F6H/Ln2ZfOrSFx7Y8NiOo5hQIDAQABAoIBAAcgHIkOWBGvTWIL
+tNwl4d+VJdL9LJoLFiDfZ5JknjnDYBPxjojZDlLl1EsYWcEexyJwSQRJaUllZsa6
+ACdvgdAt+nBYYaRt3iewL0m8He6CnxHyF2RrUAV70ax1NEI660zBAAvaZxb0ua1J
+Kj7D/ybltUNuxz6ju+RqyJemku9UIbOjoaMlK4B/ek1gu/qflJpMqt5Qi9jyCCBV
+hq4dClwKdiIyItrCUUnvjVthSI45HabihGyPi/9f2RIBeGB3h+6+KqCnaxrD/bbw
+56XaT4xsWKMXgr41+UwYTsHTTi2PbttIpjSBk6PldNu1JnqD3Dpt0ss1Lzpm5Ul7
+Aj3l01ECgYEA6IDu6aBEsfwwl2kivBwRjXO8T/2S9sSVvHCe/uQ8Djc0LItXsGh/
+LoMMtuSHG0h1NBxRZ1nPQLXcQ8zpU9aFtS7WKWLskhgiHmcoqrS8AOzRrQtZZdiw
+ns+kEhcegZ8uLBiVy22fTETSmRKZ1immZ56cXJ92O9XYK/G9CcdfsN8CgYEA3Hw7
+419AmM10Oo64FzLjBMq9ldvpD93F+qwRyV/80EwBNhnEyh30E1lWizxCWDpuXRjY
+Zorvsk4O5M3EkI8pW3WbDaOdpH5p00mqCYxmmJ2aUGyYdQ0aKaVDU/8hCnk0ZoDw
+1FAjvL5dQVDY6TS1My/guomcshAjGujoACTFrhsCgYAmXyEO7aRou3ZJhtB0uy0q
+ay9pBDB9CXSs5OlYp9JBhlrV/yk5tAVJZ9dxV8X0esDdGM9Wfzv1Mg5oIilf7Mek
+X1Z4/hqNAe6flebgRXPBs1PnezgF1v1POHWbhrVCL0Mvg98086KWs8UN/kPlVHpi
+H4suviKFPYWvuvW352+jgQKBgQDAWmYJBDWf2UY4PACgxJVHvfROBC+81tb8zRcr
+XuF5e4VnBG4pgp5ILx2QlT6wKDHWaHGKbFWXcgAOXvHIyAzlrKFb8cz7EAoU+eQt
+Nl7fcEeLOGJ9Y7Pad0JYynCx6XHspzrzjwLOjClhbT3/nisi//cH5jxdIDTwKhcU
+4P/Q1wKBgQC+FttavqxxR4k1tAXqw6F3qn3cTsz5tF7x1h5R/j2Er0q2ZIfBqUhi
+3SuNmkfF/oFCZG8HjWM1xcSOrueTR646sj2u3xpYiWPU0M5Xg2CM1PD+fyNoLDC8
+REGlrxUkBj0lyBeNwC8jGRHlqv8/kGDOYavpJGjxZf7jpF/Td+owTQ==
+-----END RSA PRIVATE KEY-----`,alipayPublicKey:`-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlnYi+Qme/FehS2gYuiMsHWGBkWUAX3ELCIimhXVVNCbUYJzl/Jgl2ZMqlqFCnfeKSL2uPq4Kxdtq+Ytverhpuo92ZqAiFsx2dsZu1aLCSz5u22zo5XAS+JJgMW7gxxDLSjK7ZaZ4keKJvyV44OsFSqihi682MHrUJa4WWDOqDTvOuVATzKf3lI0CjXNtledwCndmWop14GllYu/SUwH+EtcylvU37NMfBCzBAab9sbzGt4vfW/ckVfWQDSVOx/N6IxlTJuAwzecvMd4QpNYkaAIaCM/SDkrHmXKBjE4azfu6M68DICGCMGQiu1WdTVd4nTJTwkPDMIxiEYopSHrwVwIDAQAB
+-----END PUBLIC KEY-----`,gateway:"https://openapi-sandbox.dl.alipaydev.com/gateway.do",signType:"RSA2",charset:"utf-8",version:"1.0",format:"json",notifyUrl:"https://your-domain.com/api/alipay/notify",returnUrl:"https://your-domain.com/payment-success"};class o{static sign(e){let t=Object.keys(e).filter(t=>""!==e[t]&&null!=e[t]&&"sign"!==t).sort().reduce((t,r)=>(t[r]=e[r],t),{}),r=Object.keys(t).map(e=>`${e}=${t[e]}`).join("&"),a=new(s());return a.importKey(i.privateKey,"pkcs1-private-pem"),a.setOptions({signingScheme:"pkcs1-sha256"}),a.sign(r,"base64")}static verify(e,t){try{let r=Object.keys(e).filter(t=>""!==e[t]&&null!=e[t]&&"sign"!==t&&"sign_type"!==t).sort().reduce((t,r)=>(t[r]=e[r],t),{}),a=Object.keys(r).map(e=>`${e}=${r[e]}`).join("&"),o=new(s());return o.importKey(i.alipayPublicKey,"pkcs8-public-pem"),o.setOptions({signingScheme:"pkcs1-sha256"}),o.verify(Buffer.from(a,"utf8"),t,"utf8","base64")}catch(e){return console.error("验证签名失败:",e),!1}}static buildPayParams(e){let t={out_trade_no:e.outTradeNo,total_amount:e.totalAmount,subject:e.subject,body:e.body||e.subject,product_code:"FAST_INSTANT_TRADE_PAY"},r={app_id:i.appId,method:"alipay.trade.page.pay",charset:i.charset,sign_type:i.signType,timestamp:new Date().toISOString().slice(0,19).replace("T"," "),version:i.version,notify_url:i.notifyUrl,return_url:i.returnUrl,biz_content:JSON.stringify(t)},a=this.sign(r);return{...r,sign:a}}static buildPayUrl(e){let t=this.buildPayParams(e),r=Object.keys(t).map(e=>`${e}=${encodeURIComponent(t[e])}`).join("&");return`${i.gateway}?${r}`}static buildQueryParams(e){let t={app_id:i.appId,method:"alipay.trade.query",charset:i.charset,sign_type:i.signType,timestamp:new Date().toISOString().slice(0,19).replace("T"," "),version:i.version,biz_content:JSON.stringify({out_trade_no:e})},r=this.sign(t);return{...t,sign:r}}}}};var t=require("../../../../webpack-runtime.js");t.C(e);var r=e=>t(t.s=e),a=t.X(0,[9276,5972,8690],()=>r(12));module.exports=a})();
